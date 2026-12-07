@@ -1,7 +1,295 @@
 [
  {
-  "id": "a1-01",
+  "id": "st-01",
   "num": "01",
+  "title": "Hello and goodbye",
+  "title_pt": "Oi e tchau — as primeiras palavras",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Cumprimentos",
+   "Palavras mágicas"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-02",
+  "num": "02",
+  "title": "My name is...",
+  "title_pt": "Meu nome é... — apresentar-se",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Apresentações",
+   "Informações pessoais"
+  ],
+  "focus": [
+   "conversacao",
+   "vocabulario",
+   "escuta"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-03",
+  "num": "03",
+  "title": "Numbers 0 to 10",
+  "title_pt": "Números de 0 a 10 — e o número de telefone",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Números",
+   "Informações pessoais"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-04",
+  "num": "04",
+  "title": "The alphabet — A, B, C",
+  "title_pt": "O alfabeto — soletrar o nome",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Alfabeto",
+   "Pronúncia"
+  ],
+  "focus": [
+   "pronuncia",
+   "vocabulario",
+   "escuta"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-05",
+  "num": "05",
+  "title": "Colors",
+  "title_pt": "As cores",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Cores",
+   "Descrever objetos"
+  ],
+  "focus": [
+   "vocabulario",
+   "pronuncia",
+   "leitura"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-06",
+  "num": "06",
+  "title": "My family",
+  "title_pt": "Minha família — mãe, filhos e netos",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Família",
+   "Apresentações"
+  ],
+  "focus": [
+   "vocabulario",
+   "leitura",
+   "conversacao"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-07",
+  "num": "07",
+  "title": "Numbers 11 to 100 — How old are you?",
+  "title_pt": "Números de 11 a 100 e a idade",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Números",
+   "Informações pessoais"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-08",
+  "num": "08",
+  "title": "Food and drinks — I like coffee",
+  "title_pt": "Comida e bebida — eu gosto de...",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Comida e bebida",
+   "Gostos"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-09",
+  "num": "09",
+  "title": "My home",
+  "title_pt": "Em casa — cômodos e objetos",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Casa",
+   "Objetos do dia a dia"
+  ],
+  "focus": [
+   "vocabulario",
+   "leitura"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-10",
+  "num": "10",
+  "title": "Days of the week",
+  "title_pt": "Os dias da semana — hoje e amanhã",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Dias da semana",
+   "Tempo e datas"
+  ],
+  "focus": [
+   "vocabulario",
+   "pronuncia",
+   "escuta"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-11",
+  "num": "11",
+  "title": "Months and birthdays",
+  "title_pt": "Os meses e o aniversário",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Meses",
+   "Tempo e datas",
+   "Festas"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-12",
+  "num": "12",
+  "title": "Clothes",
+  "title_pt": "Roupas — camisa, vestido, sapato",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Roupas",
+   "Cores",
+   "Compras"
+  ],
+  "focus": [
+   "vocabulario",
+   "leitura"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-13",
+  "num": "13",
+  "title": "The weather",
+  "title_pt": "O tempo — sol, chuva, frio e calor",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Tempo e clima",
+   "Conversação do dia a dia"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-14",
+  "num": "14",
+  "title": "How do you feel?",
+  "title_pt": "Como você está? — fome, sede, cansaço",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Sentimentos",
+   "Saúde"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-15",
+  "num": "15",
+  "title": "Sorry, I don't understand",
+  "title_pt": "Frases de sobrevivência — \"não entendi\", \"mais devagar\"",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Frases úteis",
+   "Conversação do dia a dia"
+  ],
+  "focus": [
+   "conversacao",
+   "escuta",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "st-16",
+  "num": "16",
+  "title": "Places in town",
+  "title_pt": "Lugares da cidade — onde fica a farmácia?",
+  "level": "Pre-A1",
+  "module": "starter",
+  "topics": [
+   "Cidade e direções",
+   "Frases úteis"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "a1-01",
+  "num": "17",
   "title": "Hello! Greetings and introductions",
   "title_pt": "Cumprimentos e apresentações",
   "level": "A1",
@@ -19,7 +307,7 @@
  },
  {
   "id": "a1-02",
-  "num": "02",
+  "num": "18",
   "title": "I am, you are — the verb \"to be\"",
   "title_pt": "O verbo \"to be\" (ser/estar)",
   "level": "A1",
@@ -36,7 +324,7 @@
  },
  {
   "id": "a1-03",
-  "num": "03",
+  "num": "19",
   "title": "Numbers, the alphabet and spelling",
   "title_pt": "Números, alfabeto e soletrar",
   "level": "A1",
@@ -54,7 +342,7 @@
  },
  {
   "id": "a1-04",
-  "num": "04",
+  "num": "20",
   "title": "My family",
   "title_pt": "Família e possessivos (my, your, 's)",
   "level": "A1",
@@ -72,7 +360,7 @@
  },
  {
   "id": "a1-05",
-  "num": "05",
+  "num": "21",
   "title": "What do you do? Jobs and workplaces",
   "title_pt": "Profissões e locais de trabalho",
   "level": "A1",
@@ -89,7 +377,7 @@
  },
  {
   "id": "a1-06",
-  "num": "06",
+  "num": "22",
   "title": "My daily routine",
   "title_pt": "Rotina diária — present simple (I, you, we, they)",
   "level": "A1",
@@ -107,7 +395,7 @@
  },
  {
   "id": "a1-07",
-  "num": "07",
+  "num": "23",
   "title": "She works, he doesn't",
   "title_pt": "Present simple com he / she / it e a pronúncia do -s",
   "level": "A1",
@@ -125,7 +413,7 @@
  },
  {
   "id": "a1-08",
-  "num": "08",
+  "num": "24",
   "title": "What time is it?",
   "title_pt": "Horas, dias da semana e preposições de tempo (in / on / at)",
   "level": "A1",
@@ -143,7 +431,7 @@
  },
  {
   "id": "a1-09",
-  "num": "09",
+  "num": "25",
   "title": "Food and drink",
   "title_pt": "Comida e bebida — contáveis, incontáveis, some / any",
   "level": "A1",
@@ -160,7 +448,7 @@
  },
  {
   "id": "a1-10",
-  "num": "10",
+  "num": "26",
   "title": "At the café",
   "title_pt": "Na cafeteria — fazer pedidos com educação",
   "level": "A1",
@@ -179,7 +467,7 @@
  },
  {
   "id": "a1-11",
-  "num": "11",
+  "num": "27",
   "title": "My home",
   "title_pt": "A casa — there is / there are e preposições de lugar",
   "level": "A1",
@@ -197,7 +485,7 @@
  },
  {
   "id": "a1-12",
-  "num": "12",
+  "num": "28",
   "title": "Around town — asking for directions",
   "title_pt": "Na cidade — lugares e direções",
   "level": "A1",
@@ -215,7 +503,7 @@
  },
  {
   "id": "a1-13",
-  "num": "13",
+  "num": "29",
   "title": "I can swim, but I can't cook",
   "title_pt": "Habilidades com can / can't",
   "level": "A1",
@@ -233,7 +521,7 @@
  },
  {
   "id": "a1-14",
-  "num": "14",
+  "num": "30",
   "title": "Shopping for clothes",
   "title_pt": "Compras de roupas — cores, tamanhos, preços, this / that",
   "level": "A1",
@@ -251,7 +539,7 @@
  },
  {
   "id": "a2-01",
-  "num": "15",
+  "num": "31",
   "title": "What are you doing right now?",
   "title_pt": "Present continuous x present simple",
   "level": "A2",
@@ -268,7 +556,7 @@
  },
  {
   "id": "a2-02",
-  "num": "16",
+  "num": "32",
   "title": "It was a great day!",
   "title_pt": "Past simple — was / were e verbos regulares (-ed)",
   "level": "A2",
@@ -286,7 +574,7 @@
  },
  {
   "id": "a2-03",
-  "num": "17",
+  "num": "33",
   "title": "What did you do last weekend?",
   "title_pt": "Past simple — verbos irregulares e perguntas",
   "level": "A2",
@@ -304,7 +592,7 @@
  },
  {
   "id": "a2-04",
-  "num": "18",
+  "num": "34",
   "title": "What's the weather like?",
   "title_pt": "Clima, estações e previsão do tempo",
   "level": "A2",
@@ -322,7 +610,7 @@
  },
  {
   "id": "a2-05",
-  "num": "19",
+  "num": "35",
   "title": "At the airport",
   "title_pt": "No aeroporto — check-in, segurança e embarque",
   "level": "A2",
@@ -340,7 +628,7 @@
  },
  {
   "id": "a2-06",
-  "num": "20",
+  "num": "36",
   "title": "Checking in at a hotel",
   "title_pt": "No hotel — reservas, check-in e problemas no quarto",
   "level": "A2",
@@ -358,7 +646,7 @@
  },
  {
   "id": "a2-07",
-  "num": "21",
+  "num": "37",
   "title": "I don't feel well",
   "title_pt": "Saúde — sintomas, consultas e conselhos com should",
   "level": "A2",
@@ -376,7 +664,7 @@
  },
  {
   "id": "a2-08",
-  "num": "22",
+  "num": "38",
   "title": "Bigger, better, the best",
   "title_pt": "Comparativos e superlativos — comparando cidades",
   "level": "A2",
@@ -394,7 +682,7 @@
  },
  {
   "id": "a2-09",
-  "num": "23",
+  "num": "39",
   "title": "What are you going to do?",
   "title_pt": "Planos e intenções com going to",
   "level": "A2",
@@ -412,7 +700,7 @@
  },
  {
   "id": "a2-10",
-  "num": "24",
+  "num": "40",
   "title": "I think it will…",
   "title_pt": "Will — previsões, decisões na hora e ofertas",
   "level": "A2",
@@ -430,7 +718,7 @@
  },
  {
   "id": "a2-11",
-  "num": "25",
+  "num": "41",
   "title": "Have you ever…?",
   "title_pt": "Present perfect para experiências (ever / never)",
   "level": "A2",
@@ -448,7 +736,7 @@
  },
  {
   "id": "a2-12",
-  "num": "26",
+  "num": "42",
   "title": "Rules at work",
   "title_pt": "Regras e obrigações — have to, don't have to, must, mustn't, can",
   "level": "A2",
@@ -466,7 +754,7 @@
  },
  {
   "id": "a2-13",
-  "num": "27",
+  "num": "43",
   "title": "Free time and hobbies",
   "title_pt": "Lazer — advérbios de frequência e like / love / hate + -ing",
   "level": "A2",
@@ -484,7 +772,7 @@
  },
  {
   "id": "a2-14",
-  "num": "28",
+  "num": "44",
   "title": "Writing an informal email",
   "title_pt": "E-mail informal — convites, notícias e respostas",
   "level": "A2",
@@ -501,7 +789,7 @@
  },
  {
   "id": "b1-01",
-  "num": "29",
+  "num": "45",
   "title": "How long have you lived here?",
   "title_pt": "Present perfect x past simple, for / since, just / already / yet",
   "level": "B1",
@@ -518,7 +806,7 @@
  },
  {
   "id": "b1-02",
-  "num": "30",
+  "num": "46",
   "title": "The job interview",
   "title_pt": "Entrevista de emprego — perguntas comuns e boas respostas",
   "level": "B1",
@@ -536,7 +824,7 @@
  },
  {
   "id": "b1-03",
-  "num": "31",
+  "num": "47",
   "title": "When I was a kid, I used to…",
   "title_pt": "Used to — hábitos e situações do passado",
   "level": "B1",
@@ -554,7 +842,7 @@
  },
  {
   "id": "b1-04",
-  "num": "32",
+  "num": "48",
   "title": "If we don't act now…",
   "title_pt": "First conditional e orações de tempo — meio ambiente",
   "level": "B1",
@@ -572,7 +860,7 @@
  },
  {
   "id": "b1-05",
-  "num": "33",
+  "num": "49",
   "title": "What would you do if…?",
   "title_pt": "Second conditional — situações imaginárias",
   "level": "B1",
@@ -591,7 +879,7 @@
  },
  {
   "id": "b1-06",
-  "num": "34",
+  "num": "50",
   "title": "It was invented in…",
   "title_pt": "Voz passiva — produtos, processos e invenções",
   "level": "B1",
@@ -608,7 +896,7 @@
  },
  {
   "id": "b1-07",
-  "num": "35",
+  "num": "51",
   "title": "She said that…",
   "title_pt": "Discurso indireto (reported speech)",
   "level": "B1",
@@ -627,7 +915,7 @@
  },
  {
   "id": "b1-08",
-  "num": "36",
+  "num": "52",
   "title": "The person who… the thing that…",
   "title_pt": "Orações relativas — who, which, that, where, whose",
   "level": "B1",
@@ -645,7 +933,7 @@
  },
  {
   "id": "b1-09",
-  "num": "37",
+  "num": "53",
   "title": "It was a dark and stormy night…",
   "title_pt": "Narrativas — past continuous e past perfect",
   "level": "B1",
@@ -663,7 +951,7 @@
  },
  {
   "id": "b1-10",
-  "num": "38",
+  "num": "54",
   "title": "I decided to quit, but I miss working there",
   "title_pt": "Gerúndio e infinitivo — verbos + -ing ou to",
   "level": "B1",
@@ -680,7 +968,7 @@
  },
  {
   "id": "b1-11",
-  "num": "39",
+  "num": "55",
   "title": "It must be… it can't be…",
   "title_pt": "Modais de dedução no presente — must, might, could, can't",
   "level": "B1",
@@ -698,7 +986,7 @@
  },
  {
   "id": "b1-12",
-  "num": "40",
+  "num": "56",
   "title": "Phrasal verbs for everyday life",
   "title_pt": "Phrasal verbs do dia a dia",
   "level": "B1",
@@ -716,7 +1004,7 @@
  },
  {
   "id": "b1-13",
-  "num": "41",
+  "num": "57",
   "title": "I'd like to make a complaint",
   "title_pt": "Reclamações — em lojas, restaurantes e por e-mail",
   "level": "B1",
@@ -734,7 +1022,7 @@
  },
  {
   "id": "b1-14",
-  "num": "42",
+  "num": "58",
   "title": "A healthy lifestyle",
   "title_pt": "Hábitos saudáveis — vocabulário, conselhos e acento das palavras",
   "level": "B1",
@@ -752,7 +1040,7 @@
  },
  {
   "id": "b2-01",
-  "num": "43",
+  "num": "59",
   "title": "If I had known…",
   "title_pt": "Third conditional e condicionais mistas — arrependimentos",
   "level": "B2",
@@ -770,7 +1058,7 @@
  },
  {
   "id": "b2-02",
-  "num": "44",
+  "num": "60",
   "title": "I wish I had more time",
   "title_pt": "Wish e if only — desejos e arrependimentos",
   "level": "B2",
@@ -788,7 +1076,7 @@
  },
  {
   "id": "b2-03",
-  "num": "45",
+  "num": "61",
   "title": "Someone must have taken it",
   "title_pt": "Modais de dedução no passado — must have, might have, can't have",
   "level": "B2",
@@ -806,7 +1094,7 @@
  },
  {
   "id": "b2-04",
-  "num": "46",
+  "num": "62",
   "title": "This time next year, I'll be working…",
   "title_pt": "Future continuous e future perfect — carreira e metas",
   "level": "B2",
@@ -824,7 +1112,7 @@
  },
  {
   "id": "b2-05",
-  "num": "47",
+  "num": "63",
   "title": "Dear Hiring Manager",
   "title_pt": "E-mails formais e carta de apresentação (cover letter)",
   "level": "B2",
@@ -842,7 +1130,7 @@
  },
  {
   "id": "b2-06",
-  "num": "48",
+  "num": "64",
   "title": "Let's get down to business",
   "title_pt": "Reuniões — concordar, discordar, interromper e conduzir",
   "level": "B2",
@@ -860,7 +1148,7 @@
  },
  {
   "id": "b2-07",
-  "num": "49",
+  "num": "65",
   "title": "Giving a presentation",
   "title_pt": "Apresentações — sinalização, transições e ritmo da fala",
   "level": "B2",
@@ -878,7 +1166,7 @@
  },
  {
   "id": "b2-08",
-  "num": "50",
+  "num": "66",
   "title": "However, although, despite…",
   "title_pt": "Conectivos e marcadores do discurso — contraste, causa, consequência e adição",
   "level": "B2",
@@ -896,7 +1184,7 @@
  },
  {
   "id": "b2-09",
-  "num": "51",
+  "num": "67",
   "title": "I'm having my car serviced",
   "title_pt": "Causativo — have / get something done (serviços)",
   "level": "B2",
@@ -914,7 +1202,7 @@
  },
  {
   "id": "b2-10",
-  "num": "52",
+  "num": "68",
   "title": "She denied breaking the rules",
   "title_pt": "Verbos de relato — suggest, deny, refuse, admit, warn…",
   "level": "B2",
@@ -933,7 +1221,7 @@
  },
  {
   "id": "b2-11",
-  "num": "53",
+  "num": "69",
   "title": "Is technology making us less human?",
   "title_pt": "Debate — expressar opinião, argumentar e contra-argumentar",
   "level": "B2",
@@ -951,7 +1239,7 @@
  },
  {
   "id": "b2-12",
-  "num": "54",
+  "num": "70",
   "title": "Reading the news critically",
   "title_pt": "Leitura crítica de notícias — manchetes, fontes e desinformação",
   "level": "B2",
@@ -970,7 +1258,7 @@
  },
  {
   "id": "tr-01",
-  "num": "55",
+  "num": "71",
   "title": "At the hotel — rooms, amenities and problems",
   "title_pt": "Hotelaria — tipos de quarto, comodidades e problemas no quarto",
   "level": "A2",
@@ -988,7 +1276,7 @@
  },
  {
   "id": "tr-02",
-  "num": "56",
+  "num": "72",
   "title": "Check-in and check-out",
   "title_pt": "Check-in e check-out — reservas e pedidos na recepção",
   "level": "A2",
@@ -1006,7 +1294,7 @@
  },
  {
   "id": "tr-03",
-  "num": "57",
+  "num": "73",
   "title": "Flying — airport, plane and immigration",
   "title_pt": "Avião e aeroporto — check-in, embarque, a bordo, imigração e bagagem",
   "level": "A2",
@@ -1024,7 +1312,7 @@
  },
  {
   "id": "tr-04",
-  "num": "58",
+  "num": "74",
   "title": "Taking a taxi or a ride",
   "title_pt": "Táxi e carro por aplicativo — pedir, combinar o trajeto e pagar",
   "level": "A2",
@@ -1042,7 +1330,7 @@
  },
  {
   "id": "tr-05",
-  "num": "59",
+  "num": "75",
   "title": "Eating out — ordering at a restaurant",
   "title_pt": "Restaurante — cardápio, pedido, restrições alimentares e a conta",
   "level": "A2",
@@ -1061,7 +1349,7 @@
  },
  {
   "id": "tr-06",
-  "num": "60",
+  "num": "76",
   "title": "Asking for information and getting around",
   "title_pt": "Pedir informações — direções, transporte público e perguntas educadas",
   "level": "A2",
@@ -1080,7 +1368,7 @@
  },
  {
   "id": "tr-07",
-  "num": "61",
+  "num": "77",
   "title": "Money matters — prices, exchange and tipping",
   "title_pt": "Pagamentos, moedas e dinheiro — preços, câmbio, cartão x dinheiro e gorjeta",
   "level": "A2",
@@ -1099,7 +1387,7 @@
  },
  {
   "id": "tr-08",
-  "num": "62",
+  "num": "78",
   "title": "Emergencies and the pharmacy",
   "title_pt": "Emergências e farmácia — pedir ajuda, sintomas, polícia e documentos perdidos",
   "level": "A2",
@@ -1118,7 +1406,7 @@
  },
  {
   "id": "tr-09",
-  "num": "63",
+  "num": "79",
   "title": "Shopping and souvenirs",
   "title_pt": "Compras e lembranças — tamanhos, descontos, trocas e tax free",
   "level": "A2",

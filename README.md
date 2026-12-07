@@ -1,13 +1,15 @@
 # Aulas de Inglês para Adultos
 
-Coleção aberta de **63 aulas originais de inglês** para adultos brasileiros, do **A1 ao B2** (CEFR), prontas para **imprimir em A4** ou usar na tela — incluindo o módulo especial **Travel English** (9 aulas para viagem).
+Coleção aberta de **79 aulas originais de inglês** para adultos brasileiros, do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas) e o módulo especial **Travel English** (9 aulas para viagem).
 
 **Site:** https://topera-020.github.io/english-lessons/
 
+- Módulo **Inglês do zero** (Pre-A1, 16 aulas: cumprimentos, números, alfabeto, cores, família, comida, casa, dias, meses, roupas, tempo, sentimentos, frases de sobrevivência, cidade), com explicações em português e som aproximado de cada palavra
 - 4 módulos por nível (A1 · A2 · B1 · B2, 54 aulas) + módulo especial **Travel English** (9 aulas: hotel, check-in/check-out, aeroporto e avião, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e farmácia, compras)
 - Cada aula marca o foco: vocabulário, gramática, leitura, escuta, escrita, conversação, pronúncia
 - Cabeçalho para o aluno (nome/data), objetivos, explicação com exemplos e tabelas
 - Exercícios variados: lacunas, múltipla escolha, ligar colunas, verdadeiro/falso, ordenar, reescrever, classificar, leitura com perguntas, role-play, conversação e produção escrita
+- Exercícios interativos na tela: responda, clique em **Verificar** e veja a nota e as respostas certas (as respostas ficam salvas no navegador; a impressão sai em branco)
 - Gabarito em página separada na impressão (opcional: desmarque "Imprimir com gabarito" para a versão do aluno)
 - Exercícios de escuta com áudio por síntese de voz do navegador e transcrição no gabarito
 - Índice com filtros por módulo, nível, foco, assunto e busca (os filtros ficam na URL, ex.: `?modulo=travel` ou `?nivel=A2&foco=escuta`)
@@ -17,7 +19,7 @@ Coleção aberta de **63 aulas originais de inglês** para adultos brasileiros, 
 ```
 build.py              gerador do site (Python 3.9+, só biblioteca padrão)
 content/
-  lessons/*.md        uma aula por arquivo (a1-01.md … b2-12.md, tr-01.md … tr-09.md)
+  lessons/*.md        uma aula por arquivo (st-01.md … st-16.md, a1-01.md … b2-12.md, tr-01.md … tr-09.md)
   modules.json        módulos (nível ou temáticos: "badge" = rótulo curto, "special": true = destaque no índice)
   images.json         imagens do Wikimedia Commons (URL, autor, licença, texto alternativo)
   sobre.md            página "Sobre" (referências e licenças)

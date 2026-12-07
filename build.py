@@ -586,7 +586,7 @@ def render_index(lessons, modules):
 <main class="page home">
 <section class="hero">
   <h1>{SITE_TITLE}</h1>
-  <p>{len(lessons)} aulas originais e gratuitas, do <strong>A1 ao B2</strong> (Quadro Europeu Comum de Referência), pensadas para adultos brasileiros — incluindo o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
+  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), pensadas para adultos brasileiros — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando e o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
   Cada aula traz explicação com exemplos, exercícios variados e gabarito — pronta para <strong>imprimir em A4</strong> ou usar na tela.</p>
   <nav class="module-links" aria-label="Módulos">{mod_links}</nav>
 </section>

@@ -1,6 +1,6 @@
 # Sobre o projeto
 
-**Aulas de Inglês para Adultos** é uma coleção aberta e gratuita de {{N}} aulas originais de inglês para adultos brasileiros, do nível **A1 ao B2** do Quadro Europeu Comum de Referência para Línguas (CEFR/QECR). Cada aula pode ser usada na tela ou **impressa em A4**, com exercícios variados e gabarito em página separada.
+**Aulas de Inglês para Adultos** é uma coleção aberta e gratuita de {{N}} aulas originais de inglês para adultos brasileiros, do **nível básico (Pre-A1) ao B2** do Quadro Europeu Comum de Referência para Línguas (CEFR/QECR). Cada aula pode ser usada na tela ou **impressa em A4**, com exercícios variados e gabarito em página separada.
 
 ## Como usar
 
@@ -24,6 +24,7 @@ A distribuição de gramática, vocabulário e funções comunicativas por níve
 
 | Módulo | Nível CEFR | O aluno consegue... |
 | --- | --- | --- |
+| **Inglês do zero — Começando** | Pre-A1 (básico) | entender e usar palavras e frases muito simples: cumprimentar, dizer nome, idade e telefone, números, cores, família, comida, dias e meses, e pedir para repetir ou falar devagar. |
 | Primeiros passos | A1 | apresentar-se, fazer perguntas simples sobre informações pessoais e lidar com situações muito previsíveis. |
 | Vida cotidiana e viagens | A2 | descrever rotina, passado e planos com frases simples; resolver situações de viagem, compras e saúde. |
 | Trabalho, histórias e opiniões | B1 | narrar experiências, justificar opiniões e lidar com a maioria das situações de viagem e trabalho. |

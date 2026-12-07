@@ -75,6 +75,7 @@ code { background: var(--soft); border: 1px solid var(--line); border-radius: 4p
 .level-a1 { background: #2b8a3e; } .level-a2 { background: #1971c2; }
 .level-b1 { background: #9c36b5; } .level-b2 { background: #c2255c; }
 .level-travel { background: #d9480f; }
+.level-starter, .level-pre-a1 { background: #0b7285; }
 /* módulo especial (Travel English) */
 .module-special { background: #fff4e6; border: 2px solid #f08c00; border-radius: 14px; padding: 1rem 1.1rem 1.2rem; }
 .module-special .module-head .level { font-size: .95rem; min-width: auto; padding: .5rem .75rem; white-space: nowrap; flex: none; }
@@ -206,7 +207,7 @@ input[type="search"] { flex: 1; min-width: 14rem; }
 .filter-count { margin: .3rem 0 0; font-size: .85rem; color: var(--muted); }
 .module { margin: 1.6rem 0; }
 .module-head { display: flex; gap: .9rem; align-items: center; }
-.module-head .level { font-size: 1.2rem; min-width: 3.2rem; padding: .5rem; }
+.module-head .level { font-size: 1.2rem; min-width: 3.2rem; padding: .5rem; flex: none; white-space: nowrap; text-align: center; }
 .module-head h2 { margin: 0; }
 .module-head p { margin: .1rem 0 0; color: var(--muted); }
 .cards { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: .8rem; }

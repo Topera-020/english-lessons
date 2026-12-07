@@ -1,5 +1,12 @@
 [
  {
+  "id": "starter",
+  "level": "Pre-A1",
+  "badge": "Básico",
+  "title": "Inglês do zero — Começando",
+  "description": "Para quem nunca estudou inglês ou sabe muito pouco: cumprimentos, números, alfabeto, cores, família, comida, casa, dias e meses, roupas, tempo, sentimentos, frases de sobrevivência e lugares da cidade. Explicações em português, **som aproximado** de cada palavra, muito áudio e exercícios curtos."
+ },
+ {
   "id": "a1",
   "level": "A1",
   "title": "Primeiros passos",
