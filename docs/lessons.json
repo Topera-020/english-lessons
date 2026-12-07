@@ -967,5 +967,171 @@
    "conversacao"
   ],
   "duration": "75 min"
+ },
+ {
+  "id": "tr-01",
+  "num": "55",
+  "title": "At the hotel — rooms, amenities and problems",
+  "title_pt": "Hotelaria — tipos de quarto, comodidades e problemas no quarto",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Hotel"
+  ],
+  "focus": [
+   "vocabulario",
+   "leitura",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "tr-02",
+  "num": "56",
+  "title": "Check-in and check-out",
+  "title_pt": "Check-in e check-out — reservas e pedidos na recepção",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Hotel"
+  ],
+  "focus": [
+   "conversacao",
+   "escuta",
+   "vocabulario"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "tr-03",
+  "num": "57",
+  "title": "Flying — airport, plane and immigration",
+  "title_pt": "Avião e aeroporto — check-in, embarque, a bordo, imigração e bagagem",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Aeroporto"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "tr-04",
+  "num": "58",
+  "title": "Taking a taxi or a ride",
+  "title_pt": "Táxi e carro por aplicativo — pedir, combinar o trajeto e pagar",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Transporte"
+  ],
+  "focus": [
+   "conversacao",
+   "escuta",
+   "vocabulario"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "tr-05",
+  "num": "59",
+  "title": "Eating out — ordering at a restaurant",
+  "title_pt": "Restaurante — cardápio, pedido, restrições alimentares e a conta",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Restaurantes",
+   "Alimentação"
+  ],
+  "focus": [
+   "conversacao",
+   "vocabulario",
+   "leitura"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "tr-06",
+  "num": "60",
+  "title": "Asking for information and getting around",
+  "title_pt": "Pedir informações — direções, transporte público e perguntas educadas",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Transporte",
+   "Cidade"
+  ],
+  "focus": [
+   "conversacao",
+   "escuta",
+   "vocabulario"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "tr-07",
+  "num": "61",
+  "title": "Money matters — prices, exchange and tipping",
+  "title_pt": "Pagamentos, moedas e dinheiro — preços, câmbio, cartão x dinheiro e gorjeta",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Dinheiro e pagamentos",
+   "Números"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "pronuncia"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "tr-08",
+  "num": "62",
+  "title": "Emergencies and the pharmacy",
+  "title_pt": "Emergências e farmácia — pedir ajuda, sintomas, polícia e documentos perdidos",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Saúde",
+   "Emergências"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "tr-09",
+  "num": "63",
+  "title": "Shopping and souvenirs",
+  "title_pt": "Compras e lembranças — tamanhos, descontos, trocas e tax free",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Compras"
+  ],
+  "focus": [
+   "conversacao",
+   "vocabulario",
+   "leitura"
+  ],
+  "duration": "60 min"
  }
 ]

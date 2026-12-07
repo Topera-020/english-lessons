@@ -1,24 +1,24 @@
 # Aulas de Inglês para Adultos
 
-Coleção aberta de **54 aulas originais de inglês** para adultos brasileiros, do **A1 ao B2** (CEFR), prontas para **imprimir em A4** ou usar na tela.
+Coleção aberta de **63 aulas originais de inglês** para adultos brasileiros, do **A1 ao B2** (CEFR), prontas para **imprimir em A4** ou usar na tela — incluindo o módulo especial **Travel English** (9 aulas para viagem).
 
 **Site:** https://topera-020.github.io/english-lessons/
 
-- 4 módulos (A1 · A2 · B1 · B2) com 330 exercícios
+- 4 módulos por nível (A1 · A2 · B1 · B2, 54 aulas) + módulo especial **Travel English** (9 aulas: hotel, check-in/check-out, aeroporto e avião, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e farmácia, compras)
 - Cada aula marca o foco: vocabulário, gramática, leitura, escuta, escrita, conversação, pronúncia
 - Cabeçalho para o aluno (nome/data), objetivos, explicação com exemplos e tabelas
 - Exercícios variados: lacunas, múltipla escolha, ligar colunas, verdadeiro/falso, ordenar, reescrever, classificar, leitura com perguntas, role-play, conversação e produção escrita
 - Gabarito em página separada na impressão (opcional: desmarque "Imprimir com gabarito" para a versão do aluno)
 - Exercícios de escuta com áudio por síntese de voz do navegador e transcrição no gabarito
-- Índice com filtros por nível, foco, assunto e busca (os filtros ficam na URL, ex.: `?nivel=A2&foco=escuta`)
+- Índice com filtros por módulo, nível, foco, assunto e busca (os filtros ficam na URL, ex.: `?modulo=travel` ou `?nivel=A2&foco=escuta`)
 
 ## Estrutura
 
 ```
 build.py              gerador do site (Python 3.9+, só biblioteca padrão)
 content/
-  lessons/*.md        uma aula por arquivo (a1-01.md … b2-12.md)
-  modules.json        módulos/níveis
+  lessons/*.md        uma aula por arquivo (a1-01.md … b2-12.md, tr-01.md … tr-09.md)
+  modules.json        módulos (nível ou temáticos: "badge" = rótulo curto, "special": true = destaque no índice)
   images.json         imagens do Wikimedia Commons (URL, autor, licença, texto alternativo)
   sobre.md            página "Sobre" (referências e licenças)
 static/               CSS (tela + impressão A4) e JS compartilhados

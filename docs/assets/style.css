@@ -74,6 +74,16 @@ code { background: var(--soft); border: 1px solid var(--line); border-radius: 4p
   font-weight: 800; color: #fff; letter-spacing: .02em; }
 .level-a1 { background: #2b8a3e; } .level-a2 { background: #1971c2; }
 .level-b1 { background: #9c36b5; } .level-b2 { background: #c2255c; }
+.level-travel { background: #d9480f; }
+/* módulo especial (Travel English) */
+.module-special { background: #fff4e6; border: 2px solid #f08c00; border-radius: 14px; padding: 1rem 1.1rem 1.2rem; }
+.module-special .module-head .level { font-size: .95rem; min-width: auto; padding: .5rem .75rem; white-space: nowrap; flex: none; }
+.module-special .card a { border-color: #f5c27a; }
+.module-links a.special { background: #ffd8a8; color: #7a2e00; font-weight: 600; }
+.chip-special { border-color: #f08c00; color: #a34700; }
+.chip-module[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.chip-special[aria-pressed="true"] { background: #d9480f; border-color: #d9480f; }
+.hero a { color: #fff; }
 
 /* ---------- cabeçalho da aula ---------- */
 .kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); margin: 0; }

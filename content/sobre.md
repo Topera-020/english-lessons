@@ -4,7 +4,7 @@
 
 ## Como usar
 
-- **Professor(a):** escolha a aula no índice (filtre por nível, foco ou assunto), clique em **Imprimir**. Marque ou desmarque *Imprimir com gabarito* para gerar a versão do aluno ou a do professor.
+- **Professor(a):** escolha a aula no índice (filtre por módulo, nível, foco ou assunto), clique em **Imprimir**. Marque ou desmarque *Imprimir com gabarito* para gerar a versão do aluno ou a do professor.
 - **Exercícios de escuta:** na tela, o botão **Ouvir o áudio** usa a voz sintetizada do navegador. Em sala, o professor pode ler a transcrição que está no gabarito.
 - **Pronúncia:** na tela, clique numa palavra do glossário ou num exemplo para ouvi-lo.
 - **Autoestudo:** faça os exercícios e use **Mostrar gabarito** para corrigir.
@@ -28,6 +28,7 @@ A distribuição de gramática, vocabulário e funções comunicativas por níve
 | Vida cotidiana e viagens | A2 | descrever rotina, passado e planos com frases simples; resolver situações de viagem, compras e saúde. |
 | Trabalho, histórias e opiniões | B1 | narrar experiências, justificar opiniões e lidar com a maioria das situações de viagem e trabalho. |
 | Inglês profissional e argumentação | B2 | participar de reuniões e debates, escrever textos formais claros e argumentar com nuances. |
+| **Travel English — Inglês para Viagem** (módulo especial) | A2–B1 | resolver as situações de uma viagem: hotel, check-in/check-out, aeroporto, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e compras. |
 
 ## Licenças
 

@@ -406,6 +406,14 @@ def layout(title: str, body: str, depth: int, desc: str = "", body_class: str = 
 """
 
 
+def mod_badge(m) -> str:
+    """Rótulo curto do módulo (nível ou 'badge' próprio, p.ex. módulos temáticos)."""
+    return m.get("badge") or m["level"]
+
+
+LEVEL_ORDER = ["Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"]
+
+
 def badges(focus: list[str]) -> str:
     return "".join(f'<span class="badge f-{f}">{FOCUS[f]}</span>' for f in focus)
 
@@ -444,11 +452,11 @@ def render_lesson(L, modules, images, prev, nxt):
 {nav}
 <article class="sheet">
 <header class="lesson-head">
-  <p class="kicker">Módulo {esc(mod['level'])} · {esc(mod['title'])} · Aula {esc(L['num'])}</p>
+  <p class="kicker">Módulo {esc(mod_badge(mod))} · {esc(mod['title'])} · Aula {esc(L['num'])}</p>
   <h1 lang="en">{inline(L['title'])}</h1>
   <p class="subtitle">{inline(L.get('title_pt', ''))}</p>
   <dl class="meta">
-    <div><dt>Nível</dt><dd><span class="level level-{mod['level'].lower()}">{esc(L['level'])}</span></dd></div>
+    <div><dt>Nível</dt><dd><span class="level level-{L['level'].lower()}">{esc(L['level'])}</span></dd></div>
     <div><dt>Duração</dt><dd>{esc(L['duration'])}</dd></div>
     <div><dt>Assunto</dt><dd>{esc(topics)}</dd></div>
     <div class="meta-focus"><dt>Foco</dt><dd>{badges(L['focus'])}</dd></div>
@@ -483,7 +491,11 @@ def render_index(lessons, modules):
             topic_count[t] = topic_count.get(t, 0) + 1
     topics_sorted = sorted(topic_count, key=lambda s: s.lower())
 
-    level_btns = "".join(f'<button type="button" class="chip" data-level="{esc(m["level"])}" aria-pressed="false">{esc(m["level"])}</button>' for m in modules.values())
+    levels = sorted({L["level"] for L in lessons}, key=lambda v: LEVEL_ORDER.index(v) if v in LEVEL_ORDER else 99)
+    level_btns = "".join(f'<button type="button" class="chip" data-level="{esc(v)}" aria-pressed="false">{esc(v)}</button>' for v in levels)
+    module_btns = "".join(
+        f'<button type="button" class="chip chip-module{" chip-special" if m.get("special") else ""}" data-module="{esc(m["id"])}" aria-pressed="false">'
+        f'{esc(mod_badge(m))} · {esc(m["title"])}</button>' for m in modules.values() if any(L["module"] == m["id"] for L in lessons))
     focus_btns = "".join(f'<button type="button" class="chip f-{k}" data-focus="{k}" aria-pressed="false">{v}</button>' for k, v in FOCUS.items())
     topic_opts = "".join(f'<option value="{esc(t)}">{esc(t)} ({topic_count[t]})</option>' for t in topics_sorted)
 
@@ -496,30 +508,31 @@ def render_index(lessons, modules):
         for L in ls:
             search = " ".join([L["title"], L.get("title_pt", ""), " ".join(L["topics"]), " ".join(L["objectives"])]).lower()
             cards.append(
-                f'<li class="card" data-level="{esc(L["level"])}" data-focus="{" ".join(L["focus"])}" '
+                f'<li class="card" data-module="{esc(L["module"])}" data-level="{esc(L["level"])}" data-focus="{" ".join(L["focus"])}" '
                 f'data-topics="{esc("|".join(L["topics"]))}" data-search="{esc(search)}">'
-                f'<a href="aulas/{L["id"]}.html"><span class="card-num">{esc(L["num"])}</span>'
+                f'<a href="aulas/{L["id"]}.html"><span class="card-num">Aula {esc(L["num"])} · {esc(L["level"])}</span>'
                 f'<span class="card-title" lang="en">{inline(L["title"])}</span>'
                 f'<span class="card-sub">{inline(L.get("title_pt", ""))}</span>'
                 f'<span class="card-topics">{esc(" · ".join(L["topics"]))} · {esc(L["duration"])}</span>'
                 f'<span class="card-badges">{badges(L["focus"])}</span></a></li>')
         sections.append(
-            f'<section class="module" id="{m["id"]}" data-level="{esc(m["level"])}">'
-            f'<div class="module-head"><span class="level level-{m["level"].lower()}">{esc(m["level"])}</span>'
+            f'<section class="module{" module-special" if m.get("special") else ""}" id="{m["id"]}" data-module="{esc(m["id"])}">'
+            f'<div class="module-head"><span class="level level-{esc(m["id"])}">{esc(mod_badge(m))}</span>'
             f'<div><h2>{esc(m["title"])}</h2><p>{inline(m["description"])}</p></div></div>'
             f'<ul class="cards">{"".join(cards)}</ul></section>')
 
     topic_links = "".join(f'<a class="topic" href="?assunto={esc(t)}" data-topic="{esc(t)}">{esc(t)} <small>{topic_count[t]}</small></a>' for t in topics_sorted)
-    mod_links = "".join(f'<a href="#{m["id"]}"><b>{esc(m["level"])}</b> {esc(m["title"])}</a>' for m in modules.values())
+    mod_links = "".join(f'<a href="#{m["id"]}"{" class=\"special\"" if m.get("special") else ""}><b>{esc(mod_badge(m))}</b> {esc(m["title"])}</a>' for m in modules.values())
     body = f"""
 <main class="page home">
 <section class="hero">
   <h1>{SITE_TITLE}</h1>
-  <p>{len(lessons)} aulas originais e gratuitas, do <strong>A1 ao B2</strong> (Quadro Europeu Comum de Referência), pensadas para adultos brasileiros.
+  <p>{len(lessons)} aulas originais e gratuitas, do <strong>A1 ao B2</strong> (Quadro Europeu Comum de Referência), pensadas para adultos brasileiros — incluindo o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
   Cada aula traz explicação com exemplos, exercícios variados e gabarito — pronta para <strong>imprimir em A4</strong> ou usar na tela.</p>
   <nav class="module-links" aria-label="Módulos">{mod_links}</nav>
 </section>
 <section class="filters no-print" aria-label="Filtros">
+  <div class="filter-row"><span class="filter-label">Módulo</span>{module_btns}</div>
   <div class="filter-row"><span class="filter-label">Nível</span>{level_btns}</div>
   <div class="filter-row"><span class="filter-label">Foco</span>{focus_btns}</div>
   <div class="filter-row">
