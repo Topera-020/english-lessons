@@ -11,7 +11,7 @@ A pasta de origem (fora do repositório) deve ter:
 Saída (no repositório):
     static/family/scenes/<id>.webp            cenas com ~1200 px de largura
     static/family/<papel>.webp                retratos com ~400 px (family: ~720 px)
-    content/family_scenes.json                {id: texto alternativo em inglês}
+    content/family_scenes.json                {id: texto alternativo em inglês} (só acrescenta; edite à mão à vontade)
 
 Só converte o que é novo ou mudou; rode de novo quando chegarem cenas novas e depois `python build.py`.
 Requer Pillow.
@@ -91,7 +91,8 @@ def main() -> None:
     md = src / "prompts_cenas.md"
     if md.exists():
         alts = json.loads(ALT_JSON.read_text(encoding="utf-8")) if ALT_JSON.exists() else {}
-        alts.update({k: v for k, v in scene_alts(md).items() if k in lessons})
+        # só acrescenta: textos já existentes (talvez editados à mão) não são sobrescritos
+        alts.update({k: v for k, v in scene_alts(md).items() if k in lessons and k not in alts})
         ALT_JSON.write_text(json.dumps(dict(sorted(alts.items())), ensure_ascii=False, indent=1) + "\n",
                             encoding="utf-8", newline="\n")
 
