@@ -1,0 +1,6 @@
+[
+ {"id": "a1", "level": "A1", "title": "Primeiros passos", "description": "Apresentar-se, falar da rotina, da família, da casa e da cidade; pedir comida e fazer compras simples. Verbo *to be*, *present simple*, *there is/are*, *can*."},
+ {"id": "a2", "level": "A2", "title": "Vida cotidiana e viagens", "description": "Contar o que aconteceu, fazer planos, viajar, ir ao médico e comparar coisas. *Past simple*, *going to*, *will*, comparativos, *present perfect* (experiências)."},
+ {"id": "b1", "level": "B1", "title": "Trabalho, histórias e opiniões", "description": "Entrevistas de emprego, narrativas, hipóteses, reclamações e notícias. Condicionais, voz passiva, discurso indireto, orações relativas, *used to*."},
+ {"id": "b2", "level": "B2", "title": "Inglês profissional e argumentação", "description": "Reuniões, apresentações, e-mails formais, debates e leitura crítica. *Third conditional*, *wish*, modais no passado, *future perfect*, conectivos."}
+]

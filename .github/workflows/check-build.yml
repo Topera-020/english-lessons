@@ -1,0 +1,21 @@
+name: Check build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site
+        run: python build.py
+      - name: docs/ must be up to date
+        run: |
+          git add -N docs
+          git diff --exit-code --stat -- docs || (echo "Rode 'python build.py' e faça commit de docs/." && exit 1)

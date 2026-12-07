@@ -1,0 +1,971 @@
+[
+ {
+  "id": "a1-01",
+  "num": "01",
+  "title": "Hello! Greetings and introductions",
+  "title_pt": "Cumprimentos e apresentações",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Apresentações",
+   "Conversação do dia a dia"
+  ],
+  "focus": [
+   "conversacao",
+   "vocabulario",
+   "pronuncia"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-02",
+  "num": "02",
+  "title": "I am, you are — the verb \"to be\"",
+  "title_pt": "O verbo \"to be\" (ser/estar)",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Gramática: to be",
+   "Informações pessoais"
+  ],
+  "focus": [
+   "gramatica",
+   "escrita"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-03",
+  "num": "03",
+  "title": "Numbers, the alphabet and spelling",
+  "title_pt": "Números, alfabeto e soletrar",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Números",
+   "Informações pessoais"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "pronuncia"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-04",
+  "num": "04",
+  "title": "My family",
+  "title_pt": "Família e possessivos (my, your, 's)",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Família",
+   "Gramática: possessivos"
+  ],
+  "focus": [
+   "vocabulario",
+   "gramatica",
+   "leitura"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-05",
+  "num": "05",
+  "title": "What do you do? Jobs and workplaces",
+  "title_pt": "Profissões e locais de trabalho",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Trabalho",
+   "Gramática: artigos a/an"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-06",
+  "num": "06",
+  "title": "My daily routine",
+  "title_pt": "Rotina diária — present simple (I, you, we, they)",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Rotina",
+   "Tempos verbais: present simple"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "vocabulario"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-07",
+  "num": "07",
+  "title": "She works, he doesn't",
+  "title_pt": "Present simple com he / she / it e a pronúncia do -s",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Rotina",
+   "Tempos verbais: present simple"
+  ],
+  "focus": [
+   "gramatica",
+   "pronuncia",
+   "escrita"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-08",
+  "num": "08",
+  "title": "What time is it?",
+  "title_pt": "Horas, dias da semana e preposições de tempo (in / on / at)",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Horas e datas",
+   "Rotina"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "gramatica"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-09",
+  "num": "09",
+  "title": "Food and drink",
+  "title_pt": "Comida e bebida — contáveis, incontáveis, some / any",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Alimentação",
+   "Compras"
+  ],
+  "focus": [
+   "vocabulario",
+   "gramatica"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-10",
+  "num": "10",
+  "title": "At the café",
+  "title_pt": "Na cafeteria — fazer pedidos com educação",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Alimentação",
+   "Restaurantes",
+   "Viagens"
+  ],
+  "focus": [
+   "conversacao",
+   "escuta",
+   "vocabulario"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-11",
+  "num": "11",
+  "title": "My home",
+  "title_pt": "A casa — there is / there are e preposições de lugar",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Casa e moradia",
+   "Gramática: there is/are"
+  ],
+  "focus": [
+   "vocabulario",
+   "gramatica",
+   "escrita"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-12",
+  "num": "12",
+  "title": "Around town — asking for directions",
+  "title_pt": "Na cidade — lugares e direções",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Cidade",
+   "Viagens"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-13",
+  "num": "13",
+  "title": "I can swim, but I can't cook",
+  "title_pt": "Habilidades com can / can't",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Habilidades",
+   "Lazer"
+  ],
+  "focus": [
+   "gramatica",
+   "pronuncia",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a1-14",
+  "num": "14",
+  "title": "Shopping for clothes",
+  "title_pt": "Compras de roupas — cores, tamanhos, preços, this / that",
+  "level": "A1",
+  "module": "a1",
+  "topics": [
+   "Compras",
+   "Roupas"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-01",
+  "num": "15",
+  "title": "What are you doing right now?",
+  "title_pt": "Present continuous x present simple",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Tempos verbais: present continuous",
+   "Rotina"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-02",
+  "num": "16",
+  "title": "It was a great day!",
+  "title_pt": "Past simple — was / were e verbos regulares (-ed)",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Tempos verbais: past simple",
+   "Biografias"
+  ],
+  "focus": [
+   "gramatica",
+   "pronuncia",
+   "leitura"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-03",
+  "num": "17",
+  "title": "What did you do last weekend?",
+  "title_pt": "Past simple — verbos irregulares e perguntas",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Tempos verbais: past simple",
+   "Lazer"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao",
+   "escrita"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-04",
+  "num": "18",
+  "title": "What's the weather like?",
+  "title_pt": "Clima, estações e previsão do tempo",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Clima",
+   "Viagens"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-05",
+  "num": "19",
+  "title": "At the airport",
+  "title_pt": "No aeroporto — check-in, segurança e embarque",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Viagens",
+   "Aeroporto"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-06",
+  "num": "20",
+  "title": "Checking in at a hotel",
+  "title_pt": "No hotel — reservas, check-in e problemas no quarto",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Viagens",
+   "Hotel"
+  ],
+  "focus": [
+   "conversacao",
+   "vocabulario",
+   "leitura"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-07",
+  "num": "21",
+  "title": "I don't feel well",
+  "title_pt": "Saúde — sintomas, consultas e conselhos com should",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Saúde",
+   "Gramática: should"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-08",
+  "num": "22",
+  "title": "Bigger, better, the best",
+  "title_pt": "Comparativos e superlativos — comparando cidades",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Cidade",
+   "Gramática: comparativos"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-09",
+  "num": "23",
+  "title": "What are you going to do?",
+  "title_pt": "Planos e intenções com going to",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Planos e futuro",
+   "Tempos verbais: futuro"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao",
+   "escrita"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-10",
+  "num": "24",
+  "title": "I think it will…",
+  "title_pt": "Will — previsões, decisões na hora e ofertas",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Planos e futuro",
+   "Tecnologia"
+  ],
+  "focus": [
+   "gramatica",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-11",
+  "num": "25",
+  "title": "Have you ever…?",
+  "title_pt": "Present perfect para experiências (ever / never)",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Experiências",
+   "Tempos verbais: present perfect"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao",
+   "pronuncia"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-12",
+  "num": "26",
+  "title": "Rules at work",
+  "title_pt": "Regras e obrigações — have to, don't have to, must, mustn't, can",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Trabalho",
+   "Gramática: modais de obrigação"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-13",
+  "num": "27",
+  "title": "Free time and hobbies",
+  "title_pt": "Lazer — advérbios de frequência e like / love / hate + -ing",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Lazer",
+   "Esportes"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "a2-14",
+  "num": "28",
+  "title": "Writing an informal email",
+  "title_pt": "E-mail informal — convites, notícias e respostas",
+  "level": "A2",
+  "module": "a2",
+  "topics": [
+   "Escrita",
+   "Comunicação"
+  ],
+  "focus": [
+   "escrita",
+   "leitura"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-01",
+  "num": "29",
+  "title": "How long have you lived here?",
+  "title_pt": "Present perfect x past simple, for / since, just / already / yet",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Tempos verbais: present perfect",
+   "Experiências"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-02",
+  "num": "30",
+  "title": "The job interview",
+  "title_pt": "Entrevista de emprego — perguntas comuns e boas respostas",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Trabalho",
+   "Carreira"
+  ],
+  "focus": [
+   "conversacao",
+   "vocabulario",
+   "escuta"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-03",
+  "num": "31",
+  "title": "When I was a kid, I used to…",
+  "title_pt": "Used to — hábitos e situações do passado",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Memórias e infância",
+   "Tempos verbais: passado"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "pronuncia"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-04",
+  "num": "32",
+  "title": "If we don't act now…",
+  "title_pt": "First conditional e orações de tempo — meio ambiente",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Meio ambiente",
+   "Gramática: condicionais"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "vocabulario"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-05",
+  "num": "33",
+  "title": "What would you do if…?",
+  "title_pt": "Second conditional — situações imaginárias",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Hipóteses",
+   "Dinheiro",
+   "Gramática: condicionais"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao",
+   "escrita"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-06",
+  "num": "34",
+  "title": "It was invented in…",
+  "title_pt": "Voz passiva — produtos, processos e invenções",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Invenções e tecnologia",
+   "Gramática: voz passiva"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-07",
+  "num": "35",
+  "title": "She said that…",
+  "title_pt": "Discurso indireto (reported speech)",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Comunicação",
+   "Notícias",
+   "Gramática: reported speech"
+  ],
+  "focus": [
+   "gramatica",
+   "escrita",
+   "escuta"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-08",
+  "num": "36",
+  "title": "The person who… the thing that…",
+  "title_pt": "Orações relativas — who, which, that, where, whose",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Tecnologia",
+   "Gramática: orações relativas"
+  ],
+  "focus": [
+   "gramatica",
+   "vocabulario",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-09",
+  "num": "37",
+  "title": "It was a dark and stormy night…",
+  "title_pt": "Narrativas — past continuous e past perfect",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Narrativas",
+   "Tempos verbais: passado"
+  ],
+  "focus": [
+   "gramatica",
+   "escuta",
+   "escrita"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-10",
+  "num": "38",
+  "title": "I decided to quit, but I miss working there",
+  "title_pt": "Gerúndio e infinitivo — verbos + -ing ou to",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Decisões e carreira",
+   "Gramática: gerúndio e infinitivo"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-11",
+  "num": "39",
+  "title": "It must be… it can't be…",
+  "title_pt": "Modais de dedução no presente — must, might, could, can't",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Mistério e dedução",
+   "Gramática: modais"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-12",
+  "num": "40",
+  "title": "Phrasal verbs for everyday life",
+  "title_pt": "Phrasal verbs do dia a dia",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Vocabulário: phrasal verbs",
+   "Rotina"
+  ],
+  "focus": [
+   "vocabulario",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b1-13",
+  "num": "41",
+  "title": "I'd like to make a complaint",
+  "title_pt": "Reclamações — em lojas, restaurantes e por e-mail",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Compras",
+   "Atendimento ao cliente"
+  ],
+  "focus": [
+   "conversacao",
+   "escrita",
+   "vocabulario"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b1-14",
+  "num": "42",
+  "title": "A healthy lifestyle",
+  "title_pt": "Hábitos saudáveis — vocabulário, conselhos e acento das palavras",
+  "level": "B1",
+  "module": "b1",
+  "topics": [
+   "Saúde",
+   "Bem-estar"
+  ],
+  "focus": [
+   "leitura",
+   "vocabulario",
+   "pronuncia"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b2-01",
+  "num": "43",
+  "title": "If I had known…",
+  "title_pt": "Third conditional e condicionais mistas — arrependimentos",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Hipóteses",
+   "Gramática: condicionais"
+  ],
+  "focus": [
+   "gramatica",
+   "conversacao",
+   "pronuncia"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b2-02",
+  "num": "44",
+  "title": "I wish I had more time",
+  "title_pt": "Wish e if only — desejos e arrependimentos",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Desejos e arrependimentos",
+   "Gramática: wish"
+  ],
+  "focus": [
+   "gramatica",
+   "escrita",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b2-03",
+  "num": "45",
+  "title": "Someone must have taken it",
+  "title_pt": "Modais de dedução no passado — must have, might have, can't have",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Mistério e dedução",
+   "Gramática: modais"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "conversacao"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b2-04",
+  "num": "46",
+  "title": "This time next year, I'll be working…",
+  "title_pt": "Future continuous e future perfect — carreira e metas",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Carreira",
+   "Tempos verbais: futuro"
+  ],
+  "focus": [
+   "gramatica",
+   "escuta",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b2-05",
+  "num": "47",
+  "title": "Dear Hiring Manager",
+  "title_pt": "E-mails formais e carta de apresentação (cover letter)",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Trabalho",
+   "Escrita profissional"
+  ],
+  "focus": [
+   "escrita",
+   "leitura",
+   "vocabulario"
+  ],
+  "duration": "90 min"
+ },
+ {
+  "id": "b2-06",
+  "num": "48",
+  "title": "Let's get down to business",
+  "title_pt": "Reuniões — concordar, discordar, interromper e conduzir",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Trabalho",
+   "Reuniões"
+  ],
+  "focus": [
+   "conversacao",
+   "escuta",
+   "vocabulario"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b2-07",
+  "num": "49",
+  "title": "Giving a presentation",
+  "title_pt": "Apresentações — sinalização, transições e ritmo da fala",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Trabalho",
+   "Apresentações"
+  ],
+  "focus": [
+   "conversacao",
+   "pronuncia",
+   "escuta"
+  ],
+  "duration": "90 min"
+ },
+ {
+  "id": "b2-08",
+  "num": "50",
+  "title": "However, although, despite…",
+  "title_pt": "Conectivos e marcadores do discurso — contraste, causa, consequência e adição",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Escrita",
+   "Gramática: conectivos"
+  ],
+  "focus": [
+   "escrita",
+   "gramatica",
+   "leitura"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b2-09",
+  "num": "51",
+  "title": "I'm having my car serviced",
+  "title_pt": "Causativo — have / get something done (serviços)",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Serviços",
+   "Gramática: causativo"
+  ],
+  "focus": [
+   "gramatica",
+   "vocabulario",
+   "conversacao"
+  ],
+  "duration": "60 min"
+ },
+ {
+  "id": "b2-10",
+  "num": "52",
+  "title": "She denied breaking the rules",
+  "title_pt": "Verbos de relato — suggest, deny, refuse, admit, warn…",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Comunicação",
+   "Notícias",
+   "Gramática: reported speech"
+  ],
+  "focus": [
+   "gramatica",
+   "leitura",
+   "escrita"
+  ],
+  "duration": "75 min"
+ },
+ {
+  "id": "b2-11",
+  "num": "53",
+  "title": "Is technology making us less human?",
+  "title_pt": "Debate — expressar opinião, argumentar e contra-argumentar",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Tecnologia",
+   "Debate e opinião"
+  ],
+  "focus": [
+   "conversacao",
+   "leitura",
+   "vocabulario"
+  ],
+  "duration": "90 min"
+ },
+ {
+  "id": "b2-12",
+  "num": "54",
+  "title": "Reading the news critically",
+  "title_pt": "Leitura crítica de notícias — manchetes, fontes e desinformação",
+  "level": "B2",
+  "module": "b2",
+  "topics": [
+   "Notícias",
+   "Leitura crítica",
+   "Mídia"
+  ],
+  "focus": [
+   "leitura",
+   "vocabulario",
+   "conversacao"
+  ],
+  "duration": "75 min"
+ }
+]
