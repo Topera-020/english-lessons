@@ -170,6 +170,10 @@ th { background: var(--soft); }
 .btn-listen { border-color: var(--f-escuta); color: var(--f-escuta); background: var(--f-escuta-bg); }
 .btn-listen[aria-pressed="true"] { background: var(--f-escuta); color: #fff; }
 .listen-hint { font-size: .78rem; color: var(--muted); }
+.tts-notice { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 20; max-width: min(36rem, 92vw);
+  background: #fff4e0; color: #5c3d00; border: 1.5px solid #f08c00; border-radius: 10px; padding: .7rem 1rem;
+  box-shadow: 0 6px 20px rgba(15, 30, 50, .2); font-size: .9rem; }
+.tts-notice[hidden] { display: none; }
 
 /* ---------- gabarito ---------- */
 .answer-key { display: none; margin-top: 2rem; border-top: 3px double var(--line); padding-top: .5rem; }

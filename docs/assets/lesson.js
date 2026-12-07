@@ -26,9 +26,28 @@
   if (btnKey) btnKey.addEventListener('click', () => setKey(!body.classList.contains('show-key'), true));
   if (location.hash === '#gabarito') setKey(true, false);
 
-  // ---- síntese de voz
+  // ---- síntese de voz (sempre com uma voz em inglês escolhida explicitamente)
   const synth = window.speechSynthesis;
   const listenBtns = document.querySelectorAll('.btn-listen');
+  const NO_EN_VOICE = 'Não encontramos uma voz em inglês neste navegador/sistema, então o áudio não será lido ' +
+    '(para não usar uma voz em português). Instale uma voz em inglês (Windows: Configurações › Hora e idioma › Fala) ' +
+    'ou use o Chrome/Edge com internet. Em sala, o professor pode ler a transcrição do gabarito.';
+
+  function notice(msg) {
+    let el = document.getElementById('tts-notice');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'tts-notice';
+      el.className = 'tts-notice no-print';
+      el.setAttribute('role', 'alert');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(notice.t);
+    notice.t = setTimeout(() => { el.hidden = true; }, 9000);
+  }
+
   if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
     listenBtns.forEach((b) => {
       b.disabled = true;
@@ -36,50 +55,86 @@
     });
     return;
   }
-  let voices = [];
-  function loadVoices() {
-    const all = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
-    const pref = ['en-US', 'en-GB', 'en-AU', 'en-CA', 'en-IE'];
-    voices = all.sort((a, b) => {
-      const ia = pref.indexOf(a.lang.replace('_', '-')), ib = pref.indexOf(b.lang.replace('_', '-'));
-      return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib);
-    });
+
+  const isEnglish = (v) => /^en([-_]|$)/i.test(v.lang);
+  const langRank = (v) => {
+    const l = v.lang.replace('_', '-').toLowerCase();
+    return l === 'en-us' ? 0 : l === 'en-gb' ? 1 : 2;
+  };
+  function englishVoices() {
+    return synth.getVoices().filter(isEnglish).sort((a, b) => langRank(a) - langRank(b));
   }
-  loadVoices();
-  synth.addEventListener ? synth.addEventListener('voiceschanged', loadVoices) : (synth.onvoiceschanged = loadVoices);
+  // No Chrome a lista de vozes chega de forma assíncrona (evento voiceschanged).
+  let voicesReady = null;
+  function getEnglishVoices() {
+    const now = englishVoices();
+    if (now.length) return Promise.resolve(now);
+    if (!voicesReady) {
+      voicesReady = new Promise((resolve) => {
+        const done = () => {
+          synth.removeEventListener('voiceschanged', done);
+          clearTimeout(timer);
+          resolve(englishVoices());
+        };
+        const timer = setTimeout(done, 2500);
+        synth.addEventListener('voiceschanged', done);
+        synth.getVoices(); // dispara o carregamento em alguns navegadores
+      }).then((list) => { voicesReady = null; return list; });
+    }
+    return voicesReady;
+  }
+  getEnglishVoices();
 
   let activeBtn = null;
-  function stop() {
-    synth.cancel();
+  let queue = []; // mantém referências (o Chrome descarta utterances sem referência e o onend não dispara)
+  function resetBtn() {
     if (activeBtn) { activeBtn.setAttribute('aria-pressed', 'false'); activeBtn.querySelector('span').textContent = 'Ouvir o áudio'; }
     activeBtn = null;
   }
+  function stop() {
+    synth.cancel();
+    queue = [];
+    resetBtn();
+  }
   function utter(text, voice) {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = voice ? voice.lang : 'en-US';
-    if (voice) u.voice = voice;
+    u.voice = voice;
+    u.lang = voice.lang.replace('_', '-') || 'en-US';
     u.rate = 0.9;
+    u.onerror = (e) => {
+      if (e.error === 'interrupted' || e.error === 'canceled') return;
+      stop();
+      notice('Não foi possível tocar o áudio com a voz em inglês (' + voice.name + '). ' +
+        'Vozes "Google" precisam de internet. Em sala, use a transcrição do gabarito.');
+    };
+    queue.push(u);
     return u;
   }
-  function speakLines(lines, btn) {
+  const clean = (t) => t.replace(/\*\*|\*/g, '').replace(/_{3,}/g, ' blank ').trim();
+
+  async function speakLines(lines, btn) {
     stop();
+    const voices = await getEnglishVoices();
+    if (!voices.length) { notice(NO_EN_VOICE); return; }
     activeBtn = btn || null;
     if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.querySelector('span').textContent = 'Parar'; }
+    // vozes diferentes para cada personagem, priorizando en-US e en-GB
+    const pool = voices.slice(0, Math.min(voices.length, 4));
     const speakers = {};
     let last;
     lines.forEach((line) => {
       const m = line.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/);
-      let voice = voices[0];
+      let voice = pool[0];
       let text = line;
       if (m) {
         if (!(m[1] in speakers)) speakers[m[1]] = Object.keys(speakers).length;
-        voice = voices.length ? voices[speakers[m[1]] % Math.min(voices.length, 3)] : undefined;
+        voice = pool[speakers[m[1]] % pool.length];
         text = m[2];
       }
-      last = utter(text.replace(/\*\*|\*/g, ''), voice);
+      last = utter(clean(text), voice);
       synth.speak(last);
     });
-    if (last) last.onend = () => { if (activeBtn === btn) stop(); };
+    if (last) last.onend = () => { if (activeBtn === btn) { queue = []; resetBtn(); } };
   }
   listenBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -88,13 +143,17 @@
     });
   });
 
-  // clique para ouvir: glossário e exemplos
+  // clique para ouvir: glossário e exemplos (texto em inglês; remove traduções entre parênteses)
   document.querySelectorAll('.vocab dt, .explanation .examples p').forEach((el) => {
     el.dataset.say = '1';
     el.title = 'Clique para ouvir';
-    el.addEventListener('click', () => {
-      const text = el.textContent.replace(/\([^)]*\)/g, '').replace(/[→✗✓]/g, ' ').trim();
-      if (text) { stop(); synth.speak(utter(text, voices[0])); }
+    el.addEventListener('click', async () => {
+      const text = el.textContent.replace(/\([^)]*\)/g, '').replace(/[→✗✓]/g, ' ').replace(/^[A-Z][\w .'-]{0,24}:\s+/, '').trim();
+      if (!text) return;
+      stop();
+      const voices = await getEnglishVoices();
+      if (!voices.length) { notice(NO_EN_VOICE); return; }
+      synth.speak(utter(clean(text), voices[0]));
     });
   });
   window.addEventListener('beforeprint', stop);

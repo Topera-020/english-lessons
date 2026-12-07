@@ -242,7 +242,7 @@ def render_items(ex, lid, idx):
                 break
         letters = "abcdefghijklmnopqrstuvwxyz"
         pos = {orig: k for k, orig in enumerate(order)}
-        body.append('<div class="match"><ol class="match-left">' +
+        body.append('<div class="match" lang="en"><ol class="match-left">' +
                     "".join(f"<li>{inline(a)} <span class=\"match-box\"></span></li>" for a in lefts) +
                     '</ol><ol class="match-right" type="a">' +
                     "".join(f"<li>{inline(rights[o])}</li>" for o in order) + "</ol></div>")
@@ -260,7 +260,7 @@ def render_items(ex, lid, idx):
             if (a or "").strip() not in per:
                 errors.append(f"{lid} ex{idx}: '{w}' com coluna desconhecida '{a}'")
         rows = max((len(v) for v in per.values()), default=1) + 1
-        body.append('<div class="table-wrap"><table class="sort-table"><thead><tr>' +
+        body.append('<div class="table-wrap"><table class="sort-table" lang="en"><thead><tr>' +
                     "".join(f"<th>{inline(c)}</th>" for c in cols) + "</tr></thead><tbody>" +
                     ("<tr>" + "<td></td>" * len(cols) + "</tr>") * rows + "</tbody></table></div>")
         key.append("<ul>" + "".join(f"<li><strong>{inline(c)}:</strong> {inline(', '.join(v))}</li>" for c, v in per.items()) + "</ul>")
@@ -276,7 +276,7 @@ def render_items(ex, lid, idx):
                 break
         letters = "abcdefghijklmnopqrstuvwxyz"
         pos = {orig: k for k, orig in enumerate(order)}
-        body.append('<ol class="items items-sequence" type="a">' + "".join(
+        body.append('<ol class="items items-sequence" type="a" lang="en">' + "".join(
             f'<li><span class="match-box"></span> {inline(texts[o])}</li>' for o in order) + "</ol>")
         key.append("<p>" + " → ".join(letters[pos[i]] for i in range(len(texts))) + "</p>")
         return body, key
@@ -286,7 +286,7 @@ def render_items(ex, lid, idx):
         for text, _ in items:
             role, _, desc = text.partition(":")
             cards.append(f'<div class="role-card"><h4>{inline(role.strip())}</h4><p>{inline(desc.strip())}</p></div>')
-        body.append('<div class="role-cards">' + "".join(cards) + "</div>")
+        body.append('<div class="role-cards" lang="en">' + "".join(cards) + "</div>")
         return body, key
 
     if t == "speak":
@@ -295,7 +295,7 @@ def render_items(ex, lid, idx):
 
     if t == "write":
         if items:
-            body.append('<ul class="checklist">' + "".join(f"<li>{inline(x)}</li>" for x, _ in items) + "</ul>")
+            body.append('<ul class="checklist" lang="en">' + "".join(f"<li>{inline(x)}</li>" for x, _ in items) + "</ul>")
         body.append(write_lines(ex["lines"] or 10))
         return body, key
 
@@ -333,9 +333,9 @@ def render_items(ex, lid, idx):
         answers.append(ans if ans is not None else "")
     if lis:
         cls = "items items-" + t
-        body.append(f'<ol class="{cls}">' + "".join(lis) + "</ol>")
+        body.append(f'<ol class="{cls}" lang="en">' + "".join(lis) + "</ol>")
     if any(answers):
-        key.append('<ol class="key-list">' + "".join(f"<li>{inline(a) if a else '<em>resposta pessoal</em>'}</li>" for a in answers) + "</ol>")
+        key.append('<ol class="key-list" lang="en">' + "".join(f"<li>{inline(a) if a else '<em>resposta pessoal</em>'}</li>" for a in answers) + "</ol>")
     elif t == "open":
         key.append("<p><em>Respostas pessoais.</em></p>")
     return body, key
@@ -364,14 +364,14 @@ def render_exercise(ex, lid, idx):
 
     key_html = ""
     if ex["model"]:
-        key.append('<div class="model"><strong>Modelo de resposta:</strong> ' + " ".join(inline(m) for m in ex["model"]) + "</div>")
+        key.append('<div class="model"><strong>Modelo de resposta:</strong> <span lang="en">' + " ".join(inline(m) for m in ex["model"]) + "</span></div>")
     if t in ("speak", "roleplay") and not key:
         key.append("<p><em>Atividade oral — sem gabarito. Observe fluência, vocabulário da aula e pronúncia.</em></p>")
     if t == "write" and not ex["model"]:
         key.append("<p><em>Resposta pessoal. Verifique os itens da lista e a estrutura estudada.</em></p>")
     if ex["script"]:
         key.append('<div class="transcript"><strong>Transcrição:</strong>' +
-                   "".join(f"<p>{inline(s)}</p>" for s in ex["script"]) + "</div>")
+                   "".join(f'<p lang="en">{inline(s)}</p>' for s in ex["script"]) + "</div>")
     key_html = f'<div class="key-ex"><h3>Exercício {idx} <small>{EX_TYPES.get(t, t)}</small></h3>{"".join(key)}</div>'
     return "\n".join(parts), key_html
 
@@ -473,7 +473,7 @@ def render_lesson(L, modules, images, prev, nxt):
 <h2 class="section-title">Exercícios</h2>
 {''.join(exercises_html)}
 <section class="answer-key" id="gabarito">
-  <h2>Gabarito <small>{inline(L['title'])} · {esc(L['level'])} · Aula {esc(L['num'])}</small></h2>
+  <h2>Gabarito <small><span lang="en">{inline(L['title'])}</span> · {esc(L['level'])} · Aula {esc(L['num'])}</small></h2>
   {''.join(keys_html)}
 </section>
 </article>
