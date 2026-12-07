@@ -504,8 +504,8 @@ def badges(focus: list[str]) -> str:
 
 FAMILY_DIR = ROOT / "static" / "family"
 FAMILY = [  # (arquivo, papel, frase em inglês, tradução) — só papéis, sem nomes reais
-    ("dad", "Dad", "Dad is an engineer. He loves good food and has a small koi pond in the backyard.",
-     "O pai é engenheiro. Ama comer bem e tem um laguinho de carpas no quintal."),
+    ("dad", "Dad", "Dad is an electrical engineer. He loves good food and has a small koi pond in the backyard.",
+     "O pai é engenheiro eletricista. Ama comer bem e tem um laguinho de carpas no quintal."),
     ("mom", "Mom", "Mom handles the finances of the family business.",
      "A mãe cuida do financeiro da empresa da família."),
     ("me", "Me", "I'm an engineer and a programmer. I work from home and I collect trading cards.",
