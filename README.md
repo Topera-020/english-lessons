@@ -22,6 +22,9 @@ content/
   lessons/*.md        uma aula por arquivo (st-01.md … st-16.md, a1-01.md … b2-12.md, tr-01.md … tr-10.md)
   modules.json        módulos (nível ou temáticos: "badge" = rótulo curto, "special": true = destaque no índice)
   images.json         imagens do Wikimedia Commons (URL, autor, licença, texto alternativo)
+  family_scenes.json  texto alternativo (inglês) das cenas da família
+static/family/        ilustrações da família em WebP (cenas por aula e retratos)
+tools/import_family_art.py  converte as ilustrações (JPG -> WebP) e atualiza family_scenes.json
   sobre.md            página "Sobre" (referências e licenças)
 static/               CSS (tela + impressão A4) e JS compartilhados
 docs/                 site gerado — publicado pelo GitHub Pages (não edite à mão)
@@ -114,4 +117,5 @@ Nenhum conteúdo dessas fontes foi copiado; elas serviram para planejar a sequê
 
 - **Conteúdo** (`content/`, textos e exercícios em `docs/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — veja [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 - **Código** (`build.py`, `static/`): [MIT](LICENSE).
+- **Ilustrações da família** (`static/family/`): feitas para este projeto e retratam a nossa família. **Não** estão sob CC BY-SA: não reutilize fora deste site.
 - **Imagens:** Wikimedia Commons, cada uma com autor e licença indicados na aula e em `content/images.json` (CC0, domínio público, CC BY 2.0/3.0/4.0, CC BY-SA 4.0).

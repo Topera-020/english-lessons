@@ -35,6 +35,7 @@ A distribuição de gramática, vocabulário e funções comunicativas por níve
 
 - **Conteúdo das aulas** (textos, exercícios, gabaritos): [Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR). Você pode copiar, imprimir, adaptar e distribuir, inclusive comercialmente, desde que dê crédito e compartilhe adaptações sob a mesma licença.
 - **Código** (gerador, CSS, JavaScript): licença MIT.
+- **Ilustrações da família:** desenhos feitos para este projeto, com a nossa família como personagens. Não estão sob CC BY-SA e não devem ser reutilizados fora deste site.
 - **Imagens:** fotos e pinturas do [Wikimedia Commons](https://commons.wikimedia.org/), sob as licenças indicadas na legenda de cada aula (CC0, domínio público, CC BY ou CC BY-SA). Os direitos pertencem aos respectivos autores.
 
 ## Contribua

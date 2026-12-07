@@ -481,7 +481,52 @@ def badges(focus: list[str]) -> str:
     return "".join(f'<span class="badge f-{f}">{FOCUS[f]}</span>' for f in focus)
 
 
-def render_lesson(L, modules, images, prev, nxt):
+FAMILY_DIR = ROOT / "static" / "family"
+FAMILY = [  # (arquivo, papel, frase em inglês, tradução) — só papéis, sem nomes reais
+    ("dad", "Dad", "Dad is an engineer. He loves good food and has a small koi pond in the backyard.",
+     "O pai é engenheiro. Ama comer bem e tem um laguinho de carpas no quintal."),
+    ("mom", "Mom", "Mom handles the finances of the family business.",
+     "A mãe cuida do financeiro da empresa da família."),
+    ("me", "Me", "I'm an engineer and a programmer. I work from home and I collect trading cards.",
+     "Sou engenheiro e programador. Trabalho de casa e coleciono cartas colecionáveis."),
+    ("sister", "My sister", "My sister loves traveling. She has been to Africa, the USA and Mexico.",
+     "Minha irmã ama viajar. Já foi à África, aos EUA e ao México."),
+    ("brother-in-law", "My brother-in-law", "My brother-in-law is a rock guitarist.",
+     "Meu cunhado é guitarrista de rock."),
+    ("dogs", "The dogs", "My sister and brother-in-law have two dogs: a Blue Heeler and a Belgian Malinois.",
+     "Minha irmã e meu cunhado têm dois cachorros: um Blue Heeler e um Pastor Belga Malinois."),
+    ("grandma", "Grandma", "Grandma is a great cook.", "A vó é uma cozinheira de mão cheia."),
+    ("cousin", "My cousin", "My cousin is going to Orlando with Mom and Dad.",
+     "Minha prima vai para Orlando com o pai e a mãe."),
+]
+
+
+def webp_size(path: Path) -> tuple[int, int]:
+    """Largura/altura de um WebP lendo só o cabeçalho (o build usa só a biblioteca padrão)."""
+    d = path.read_bytes()[:40]
+    kind = d[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+    if kind == b"VP8L":
+        b = int.from_bytes(d[21:25], "little")
+        return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+    if kind == b"VP8 ":
+        return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+    return 1200, 900
+
+
+def scene_html(L, alts) -> str:
+    """Cena ilustrada da aula, se existir (static/family/scenes/<id>.webp)."""
+    f = FAMILY_DIR / "scenes" / f"{L['id']}.webp"
+    if not f.exists():
+        return ""
+    w, h = webp_size(f)
+    alt = alts.get(L["id"]) or f"Illustration for the lesson: {L['title']}"
+    return (f'<figure class="scene"><img src="../assets/family/scenes/{L["id"]}.webp" width="{w}" height="{h}" '
+            f'alt="{esc(alt)}" lang="en" decoding="async"></figure>')
+
+
+def render_lesson(L, modules, images, prev, nxt, alts=None):
     lid = L["id"]
     mod = modules[L["module"]]
     exercises_html, keys_html = [], []
@@ -493,7 +538,8 @@ def render_lesson(L, modules, images, prev, nxt):
     img = images.get(L.get("image") or "")
     if L.get("image") and not img:
         errors.append(f"{lid}: imagem '{L['image']}' não está em images.json")
-    if img:
+    scene = scene_html(L, alts or {})
+    if img and not scene:  # a cena da família substitui a foto genérica
         fig = (f'<figure class="lesson-img"><img src="{esc(img["src"])}" alt="{esc(L.get("image_alt") or img.get("alt", ""))}" loading="lazy">'
                f'<figcaption>Foto: {esc(img["author"] or "autor desconhecido")} · <a href="{esc(img["license_url"] or img["page"])}">{esc(img["license"])}</a> · '
                f'<a href="{esc(img["page"])}">Wikimedia Commons</a></figcaption></figure>')
@@ -525,6 +571,7 @@ def render_lesson(L, modules, images, prev, nxt):
     <div class="meta-focus"><dt>Foco</dt><dd>{badges(L['focus'])}</dd></div>
   </dl>
   <div class="student"><span>Nome:</span><span class="fill"></span><span>Data:</span><span class="fill fill-short"></span></div>
+  {scene}
   <div class="head-grid">
     <section class="objectives"><h2>Objetivos</h2><ul>{objectives}</ul></section>
     {fig}
@@ -589,12 +636,16 @@ def render_index(lessons, modules):
     mod_links = "".join(f'<a href="#{m["id"]}"{" class=\"special\"" if m.get("special") else ""}><b>{esc(mod_badge(m))}</b> {esc(m["title"])}</a>' for m in modules.values())
     body = f"""
 <main class="page home">
-<section class="hero">
+<section class="hero{" hero-family" if (FAMILY_DIR / "family.webp").exists() else ""}">
+  {'<img class="hero-img" src="assets/family/family.webp" width="720" height="720" alt="Illustration: Dad, my sister, me and Mom hugging and smiling." lang="en">' if (FAMILY_DIR / "family.webp").exists() else ""}
+  <div class="hero-text">
   <h1>{SITE_TITLE}</h1>
   <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), feitas para a nossa família — e abertas a quem quiser aprender — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando e o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
   Cada aula traz explicação com exemplos, exercícios variados e gabarito — pronta para <strong>imprimir em A4</strong> ou usar na tela.</p>
   <nav class="module-links" aria-label="Módulos">{mod_links}</nav>
+  </div>
 </section>
+{meet_family()}
 <section class="filters no-print" aria-label="Filtros">
   <div class="filter-row"><span class="filter-label">Módulo</span>{module_btns}</div>
   <div class="filter-row"><span class="filter-label">Nível</span>{level_btns}</div>
@@ -615,6 +666,22 @@ def render_index(lessons, modules):
 <script src="assets/index.js" defer></script>
 """
     return layout(SITE_TITLE, body, 0, f"{len(lessons)} aulas de inglês para a família, do básico ao B2, prontas para imprimir, com exercícios e gabarito.")
+
+
+def meet_family() -> str:
+    cards = []
+    for key, role, en, pt in FAMILY:
+        f = FAMILY_DIR / f"{key}.webp"
+        if not f.exists():
+            continue
+        w, h = webp_size(f)
+        cards.append(f'<li class="person"><img src="assets/family/{key}.webp" width="{w}" height="{h}" alt="{esc(role)}" loading="lazy">'
+                     f'<div><h3 lang="en">{esc(role)}</h3><p lang="en">{esc(en)}</p><p class="person-pt">{esc(pt)}</p></div></li>')
+    if not cards:
+        return ""
+    return ('<section class="meet-family no-print" aria-labelledby="meet"><h2 id="meet" lang="en">Meet the family</h2>'
+            '<p class="meet-sub">Conheça a família — os personagens das aulas.</p>'
+            f'<ul class="people">{"".join(cards)}</ul></section>')
 
 
 def render_about(md_text: str, n: int):
@@ -669,6 +736,8 @@ def load_lessons(modules):
 def main():
     modules = {m["id"]: m for m in json.loads((CONTENT / "modules.json").read_text(encoding="utf-8"))}
     images = json.loads((CONTENT / "images.json").read_text(encoding="utf-8"))
+    alts_file = CONTENT / "family_scenes.json"
+    alts = json.loads(alts_file.read_text(encoding="utf-8")) if alts_file.exists() else {}
     lessons = load_lessons(modules)
 
     OUT.mkdir(exist_ok=True)
@@ -681,14 +750,15 @@ def main():
     for i, L in enumerate(lessons):
         prev = lessons[i - 1] if i > 0 else None
         nxt = lessons[i + 1] if i + 1 < len(lessons) else None
-        write(OUT / "aulas" / f"{L['id']}.html", render_lesson(L, modules, images, prev, nxt))
+        write(OUT / "aulas" / f"{L['id']}.html", render_lesson(L, modules, images, prev, nxt, alts))
     write(OUT / "index.html", render_index(lessons, modules))
     write(OUT / "sobre.html", render_about((CONTENT / "sobre.md").read_text(encoding="utf-8"), len(lessons)))
     catalog = [{k: L[k] for k in ("id", "num", "title", "title_pt", "level", "module", "topics", "focus", "duration")} for L in lessons]
     write(OUT / "lessons.json", json.dumps(catalog, ensure_ascii=False, indent=1))
 
     n_ex = sum(len(L["exercises"]) for L in lessons)
-    print(f"{len(lessons)} aulas, {n_ex} exercícios -> {OUT}")
+    n_scenes = sum((FAMILY_DIR / "scenes" / f"{L['id']}.webp").exists() for L in lessons)
+    print(f"{len(lessons)} aulas, {n_ex} exercícios, {n_scenes} cenas ilustradas -> {OUT}")
     if errors:
         print("\nProblemas encontrados:", file=sys.stderr)
         for e in errors:
