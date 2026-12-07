@@ -220,6 +220,32 @@ def write_lines(n: int) -> str:
     return '<div class="write-lines">' + '<span></span>' * n + "</div>"
 
 
+BLANK_RE = re.compile(r"_{3,}")
+
+
+def blank_parts(ans: str, k: int, where: str):
+    """Resposta de um item com k lacunas -> lista (por lacuna) de alternativas aceitas.
+    Alternativas separadas por " / "; lacunas separadas por "…" (ou ";" / "," quando bate)."""
+    alts = [a.strip() for a in ans.split(" / ") if a.strip()]
+    per = [[] for _ in range(k)]
+    for alt in alts:
+        parts = [alt]
+        if k > 1:
+            for sep in ("…", "...", ";", ","):
+                cand = [x.strip() for x in alt.split(sep)]
+                if len(cand) == k:
+                    parts = cand
+                    break
+        if len(parts) != k:
+            if alt is alts[0]:
+                errors.append(f"{where}: resposta '{ans}' não divide em {k} lacunas")
+            continue
+        for i, x in enumerate(parts):
+            if x and x not in per[i]:
+                per[i].append(x)
+    return per
+
+
 def render_items(ex, lid, idx):
     t = ex["type"]
     items = ex["items"]
@@ -247,6 +273,7 @@ def render_items(ex, lid, idx):
                     '</ol><ol class="match-right" type="a">' +
                     "".join(f"<li>{inline(rights[o])}</li>" for o in order) + "</ol></div>")
         key.append("<p>" + " · ".join(f"{i + 1}–{letters[pos[i]]}" for i in range(len(lefts))) + "</p>")
+        ex["check"] = {"answers": [letters[pos[i]] for i in range(len(lefts))], "n": len(rights)}
         return body, key
 
     if t == "sort":
@@ -264,6 +291,8 @@ def render_items(ex, lid, idx):
                     "".join(f"<th>{inline(c)}</th>" for c in cols) + "</tr></thead><tbody>" +
                     ("<tr>" + "<td></td>" * len(cols) + "</tr>") * rows + "</tbody></table></div>")
         key.append("<ul>" + "".join(f"<li><strong>{inline(c)}:</strong> {inline(', '.join(v))}</li>" for c, v in per.items()) + "</ul>")
+        col_of = {w: (a or "").strip() for w, a in items}
+        ex["check"] = {"cols": cols, "words": [[w, col_of[w]] for w in shuffled]}
         return body, key
 
     if t == "sequence":  # itens escritos na ordem certa; exibidos embaralhados
@@ -279,6 +308,7 @@ def render_items(ex, lid, idx):
         body.append('<ol class="items items-sequence" type="a" lang="en">' + "".join(
             f'<li><span class="match-box"></span> {inline(texts[o])}</li>' for o in order) + "</ol>")
         key.append("<p>" + " → ".join(letters[pos[i]] for i in range(len(texts))) + "</p>")
+        ex["check"] = {"answers": [o + 1 for o in order]}
         return body, key
 
     if t == "roleplay":
@@ -297,14 +327,29 @@ def render_items(ex, lid, idx):
         if items:
             body.append('<ul class="checklist" lang="en">' + "".join(f"<li>{inline(x)}</li>" for x, _ in items) + "</ul>")
         body.append(write_lines(ex["lines"] or 10))
+        ex["check"] = {"model": " ".join(ex["model"])}
         return body, key
 
     lis = []
     answers = []
+    check: list = []
+    where = f"{lid} ex{idx}"
+    reading_blanks = sum(len(BLANK_RE.findall(l)) for l in ex["text"])
+    key_only = [a for x, a in items if not x]
+    if t == "gap" and key_only and len(key_only) != reading_blanks:
+        errors.append(f"{where}: {reading_blanks} lacunas no texto e {len(key_only)} respostas")
     for text, ans in items:
         if not text:  # item só de gabarito (lacunas numeradas no texto)
             answers.append(ans or "")
+            if t == "gap":
+                check.append(blank_parts(ans or "", 1, where)[0])
             continue
+        if t == "gap":
+            k = len(BLANK_RE.findall(text))
+            if k == 0:
+                errors.append(f"{where}: item de lacuna sem ___: {text}")
+            else:
+                check.extend(blank_parts(ans or "", k, where))
         if t == "mc":
             m = re.search(r"\[([^\]]+\|[^\]]+)\]", text)
             if not m:
@@ -319,18 +364,29 @@ def render_items(ex, lid, idx):
                     stem = text[:m.start()].rstrip()
                 opts_html = '<span class="opts">' + "".join(
                     f'<span class="opt"><span class="circle">{"abcdefgh"[i]}</span>{inline(o)}</span>' for i, o in enumerate(opts)) + "</span>"
+                check.append(opts.index(ans) if ans in opts else None)
                 if ans:
                     ans = f"{'abcdefgh'[opts.index(ans)]}) {ans}" if ans in opts else ans
             lis.append(f"<li>{inline(stem)} {opts_html}</li>")
         elif t == "tf":
+            tf = (ans or "").strip()
+            if tf[:1] not in ("T", "F"):
+                errors.append(f"{where}: V/F sem T ou F: {text}")
+            check.append([tf[:1], tf[1:].strip().strip("()").strip()])
             lis.append(f'<li><span class="tf-text">{inline(text)}</span><span class="tf"><span>T</span><span>F</span></span></li>')
         elif t == "order":
+            check.append(ans or "")
             lis.append(f'<li><span class="scramble" lang="en">{inline(text)}</span>{write_lines(1)}</li>')
         elif t in ("rewrite", "open"):
+            check.append(ans or "")
             lis.append(f"<li>{inline(text)}{write_lines(ex['lines'] or 1)}</li>")
         else:  # gap e genérico
             lis.append(f"<li>{inline(text)}</li>")
         answers.append(ans if ans is not None else "")
+    if t in ("mc", "tf", "gap", "order", "rewrite", "open"):
+        ex["check"] = {"answers": check}
+        if t == "open":
+            ex["check"]["model"] = " ".join(ex["model"])
     if lis:
         cls = "items items-" + t
         body.append(f'<ol class="{cls}" lang="en">' + "".join(lis) + "</ol>")
@@ -359,6 +415,8 @@ def render_exercise(ex, lid, idx):
     if any(l.strip() for l in ex["text"]):
         parts.append('<div class="reading" lang="en">' + render_md(ex["text"]) + "</div>")
     body, key = render_items(ex, lid, idx)
+    if ex.get("check"):
+        parts[0] = parts[0][:-1] + f' data-check="{esc(json.dumps(ex["check"], ensure_ascii=False))}">'
     parts += body
     parts.append("</section>")
 
@@ -479,6 +537,7 @@ def render_lesson(L, modules, images, prev, nxt):
 </article>
 </main>
 <script src="../assets/lesson.js" defer></script>
+<script src="../assets/exercises.js" defer></script>
 """
     desc = f"Aula de inglês {L['level']} ({', '.join(FOCUS[f] for f in L['focus'])}): {L['title']} — {L.get('title_pt', '')}. Pronta para imprimir, com exercícios e gabarito."
     return layout(f"{L['title']} · {L['level']} · {SITE_TITLE}", body, 1, desc)
