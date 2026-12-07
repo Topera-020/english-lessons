@@ -29,7 +29,7 @@ A distribuição de gramática, vocabulário e funções comunicativas por níve
 | Vida cotidiana e viagens | A2 | descrever rotina, passado e planos com frases simples; resolver situações de viagem, compras e saúde. |
 | Trabalho, histórias e opiniões | B1 | narrar experiências, justificar opiniões e lidar com a maioria das situações de viagem e trabalho. |
 | Inglês profissional e argumentação | B2 | participar de reuniões e debates, escrever textos formais claros e argumentar com nuances. |
-| **Travel English — Inglês para Viagem** (módulo especial) | A2–B1 | resolver as situações de uma viagem: hotel, check-in/check-out, aeroporto, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e compras. |
+| **Travel English — Inglês para Viagem** (módulo especial) | A2–B1 | resolver as situações de uma viagem: hotel, check-in/check-out, aeroporto, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências, compras e parques temáticos (com conversão de polegadas e °F). |
 
 ## Licenças
 

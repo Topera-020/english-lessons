@@ -1,11 +1,11 @@
 # Aulas de Inglês para a Família
 
-Coleção aberta de **79 aulas originais de inglês** feitas para a nossa família (e abertas a quem quiser aprender), do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas) e o módulo especial **Travel English** (9 aulas para viagem).
+Coleção aberta de **80 aulas originais de inglês** feitas para a nossa família (e abertas a quem quiser aprender), do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas) e o módulo especial **Travel English** (10 aulas para viagem).
 
 **Site:** https://topera-020.github.io/english-lessons/
 
 - Módulo **Inglês do zero** (Pre-A1, 16 aulas: cumprimentos, números, alfabeto, cores, família, comida, casa, dias, meses, roupas, tempo, sentimentos, frases de sobrevivência, cidade), com explicações em português e som aproximado de cada palavra
-- 4 módulos por nível (A1 · A2 · B1 · B2, 54 aulas) + módulo especial **Travel English** (9 aulas: hotel, check-in/check-out, aeroporto e avião, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e farmácia, compras)
+- 4 módulos por nível (A1 · A2 · B1 · B2, 54 aulas) + módulo especial **Travel English** (10 aulas: hotel, check-in/check-out, aeroporto e avião, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e farmácia, compras, parques temáticos)
 - Cada aula marca o foco: vocabulário, gramática, leitura, escuta, escrita, conversação, pronúncia
 - Cabeçalho para o aluno (nome/data), objetivos, explicação com exemplos e tabelas
 - Exercícios variados: lacunas, múltipla escolha, ligar colunas, verdadeiro/falso, ordenar, reescrever, classificar, leitura com perguntas, role-play, conversação e produção escrita
@@ -19,7 +19,7 @@ Coleção aberta de **79 aulas originais de inglês** feitas para a nossa famíl
 ```
 build.py              gerador do site (Python 3.9+, só biblioteca padrão)
 content/
-  lessons/*.md        uma aula por arquivo (st-01.md … st-16.md, a1-01.md … b2-12.md, tr-01.md … tr-09.md)
+  lessons/*.md        uma aula por arquivo (st-01.md … st-16.md, a1-01.md … b2-12.md, tr-01.md … tr-10.md)
   modules.json        módulos (nível ou temáticos: "badge" = rótulo curto, "special": true = destaque no índice)
   images.json         imagens do Wikimedia Commons (URL, autor, licença, texto alternativo)
   sobre.md            página "Sobre" (referências e licenças)

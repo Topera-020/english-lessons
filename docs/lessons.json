@@ -1421,5 +1421,24 @@
    "leitura"
   ],
   "duration": "60 min"
+ },
+ {
+  "id": "tr-10",
+  "num": "80",
+  "title": "At the theme park — rides and attractions",
+  "title_pt": "No parque temático — brinquedos, filas, serviços e regras (Orlando)",
+  "level": "A2",
+  "module": "travel",
+  "topics": [
+   "Viagens",
+   "Lazer e parques",
+   "Medidas e temperatura"
+  ],
+  "focus": [
+   "vocabulario",
+   "conversacao",
+   "escuta"
+  ],
+  "duration": "75 min"
  }
 ]
