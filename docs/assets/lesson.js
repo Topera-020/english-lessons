@@ -110,7 +110,39 @@
     queue.push(u);
     return u;
   }
-  const clean = (t) => t.replace(/\*\*|\*/g, '').replace(/_{3,}/g, ' blank ').trim();
+  // Remove marcações e acentos: nomes como "Florianópolis" são lidos pela mesma voz em inglês.
+  const clean = (t) => t.replace(/\*\*|\*/g, '').replace(/_{3,}/g, ' blank ')
+    .normalize('NFD').replace(/\p{M}/gu, '').trim();
+  // "Nome: fala" -> o nome não é lido; serve para escolher a voz do personagem.
+  const LABEL = /^(\p{Lu}[\p{L}\p{M}0-9 .'-]{0,24}):\s+(.*)$/u;
+
+  // Gênero do personagem (para alternar voz feminina/masculina quando houver).
+  const FEMALE = /^(woman|waitress|mrs\.?|ms\.?|miss|raquel|sara|paula|lara|helena|j[uú]lia|marina|clara|ingrid|amanda|cec[ií]lia|marta|j[eé]ssica|ana|beatriz|camila|fernanda|luana|patr[ií]cia|carla|let[ií]cia|mariana|bianca|daniela|renata|sofia|lia)\b/i;
+  const MALE = /^(man|waiter|mr\.?|sir|lucas|gustavo|diego|jorge|bruno|marcos|f[aá]bio|renato|hugo|wagner|rodrigo|pedro|jo[aã]o|carlos|rafael|andr[eé]|paulo|tiago|felipe|ricardo|eduardo|leo|leonardo|mateus|gabriel)\b/i;
+  const speakerGender = (name) => (FEMALE.test(name) ? 'f' : MALE.test(name) ? 'm' : '');
+  // Gênero da voz pelo nome (a Web Speech API não informa). "Google US English" é feminina.
+  const voiceGender = (v) =>
+    /female|zira|hazel|susan|aria|jenny|libby|sonia|samantha|karen|moira|tessa|fiona|victoria|allison|\bava\b|serena|catherine|emma|michelle|joanna|kimberly|salli|ivy|kendra|\bamy\b|google us english/i.test(v.name) ? 'f'
+      : /\bmale\b|david|mark|george|\bguy\b|ryan|thomas|\balex\b|\bfred\b|rishi|james|arthur|oliver|\beric\b|christopher|roger|steffan|brian|matthew|justin|joey|aaron|gordon|daniel/i.test(v.name) ? 'm' : '';
+
+  function castVoices(lines, voices) {
+    const cast = {};
+    const used = new Set();
+    let prev = '';
+    lines.forEach((line) => {
+      const m = line.match(LABEL);
+      if (!m || cast[m[1]]) return;
+      // papéis neutros (Customer, Receptionist...) ficam com o gênero oposto ao do personagem anterior
+      const g = speakerGender(m[1]) || (prev === 'f' ? 'm' : prev === 'm' ? 'f' : '');
+      const free = voices.filter((v) => !used.has(v));
+      const pick = (g && free.find((v) => voiceGender(v) === g)) || free[0] ||
+        voices[Object.keys(cast).length % voices.length];
+      cast[m[1]] = pick;
+      used.add(pick);
+      prev = voiceGender(pick) || g;
+    });
+    return cast;
+  }
 
   async function speakLines(lines, btn) {
     stop();
@@ -118,20 +150,14 @@
     if (!voices.length) { notice(NO_EN_VOICE); return; }
     activeBtn = btn || null;
     if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.querySelector('span').textContent = 'Parar'; }
-    // vozes diferentes para cada personagem, priorizando en-US e en-GB
-    const pool = voices.slice(0, Math.min(voices.length, 4));
-    const speakers = {};
+    const cast = castVoices(lines, voices);
     let last;
     lines.forEach((line) => {
-      const m = line.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/);
-      let voice = pool[0];
-      let text = line;
-      if (m) {
-        if (!(m[1] in speakers)) speakers[m[1]] = Object.keys(speakers).length;
-        voice = pool[speakers[m[1]] % pool.length];
-        text = m[2];
-      }
-      last = utter(clean(text), voice);
+      const m = line.match(LABEL);
+      const voice = m ? cast[m[1]] : voices[0];
+      const text = clean(m ? m[2] : line);
+      if (!text) return;
+      last = utter(text, voice);
       synth.speak(last);
     });
     if (last) last.onend = () => { if (activeBtn === btn) { queue = []; resetBtn(); } };
@@ -148,7 +174,7 @@
     el.dataset.say = '1';
     el.title = 'Clique para ouvir';
     el.addEventListener('click', async () => {
-      const text = el.textContent.replace(/\([^)]*\)/g, '').replace(/[→✗✓]/g, ' ').replace(/^[A-Z][\w .'-]{0,24}:\s+/, '').trim();
+      const text = el.textContent.replace(/\([^)]*\)/g, '').replace(/[→✗✓]/g, ' ').replace(LABEL, '$2').trim();
       if (!text) return;
       stop();
       const voices = await getEnglishVoices();
