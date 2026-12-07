@@ -227,6 +227,9 @@ input[type="search"] { flex: 1; min-width: 14rem; }
   padding: .8rem .95rem; text-decoration: none; color: var(--ink); transition: transform .12s, box-shadow .12s; }
 .card a:hover { transform: translateY(-3px); box-shadow: 0 8px 22px var(--warm-shadow); border-color: var(--accent); }
 .card-num { font-size: .72rem; color: var(--muted); font-weight: 700; }
+.card-head { display: flex; align-items: flex-start; gap: .7rem; }
+.card-head-text { display: flex; flex-direction: column; gap: .25rem; flex: 1; min-width: 0; }
+.card-thumb { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
 .card-title { font-weight: 700; font-size: 1.02rem; color: var(--primary-dark); }
 .card-sub { font-size: .88rem; color: var(--muted); }
 .card-topics { font-size: .78rem; color: var(--muted); }
@@ -252,7 +255,7 @@ input[type="search"] { flex: 1; min-width: 14rem; }
 /* ======================= IMPRESSÃO (A4) ======================= */
 @page {
   size: A4;
-  margin: 13mm 13mm 15mm;
+  margin: 10mm 13mm 14mm;
   @bottom-right { content: counter(page) " / " counter(pages); font: 8pt system-ui, sans-serif; color: #52606d; }
 }
 @media print {
@@ -319,7 +322,7 @@ input[type="search"] { flex: 1; min-width: 14rem; }
   .int-bad > .int-fb, .int-empty > .int-fb { color: #1b7a3d; }
   li.int-ok, li.int-bad, li.int-check, li.int-empty { border-radius: 6px; }
 }
-@media print { .int-hint, .int-actions, .int-model, .int-fb { display: none; } }
+@media print { .no-print, .int-hint, .int-actions, .int-model, .int-fb { display: none; } }  /* repetido aqui: vem depois de .int-text { display: block } */
 .footer-love { font-weight: 700; color: var(--primary-dark); margin-bottom: .3rem; }
 
 /* ---- ilustrações da família */
@@ -348,6 +351,25 @@ input[type="search"] { flex: 1; min-width: 14rem; }
 @media print {
   .scene { break-inside: avoid; page-break-inside: avoid; margin: 0 0 3mm; }
   .scene img { width: auto; max-width: 100%; max-height: 72mm; box-shadow: none; border-radius: 3mm; }
+  /* cabeçalho compacto: o conteúdo começa mais acima na 1ª página */
+  .lesson-head { margin-bottom: 3mm; }
+  .kicker { font-size: 7.5pt; }
+  .lesson-head h1 { font-size: 17pt; margin: .5mm 0 0; line-height: 1.15; }
+  .subtitle { font-size: 9.5pt; margin: 0 0 2mm; }
+  .meta { display: flex; flex-wrap: wrap; gap: 1mm 5mm; padding: 1.5mm 3mm; margin: 0 0 2mm; border-radius: 2mm; }
+  .meta dt { font-size: 6.5pt; }
+  .meta dd { margin: 0; font-size: 9pt; }
+  .meta .level, .meta .badge { font-size: 7.5pt; padding: .2mm 1.8mm; }
+  .student { margin: 2.5mm 0 3mm; }
+  .objectives { padding: 0 0 0 3mm; }
+  .objectives h2 { font-size: 8.5pt; margin: 0 0 .8mm; }
+  .objectives ul { font-size: 9.5pt; line-height: 1.32; }
+  .lesson-img img { height: 30mm; }
+  /* com cena: ela vai para a coluna da direita, ao lado do título e dos objetivos */
+  .lesson-head:has(> .scene) { display: grid; grid-template-columns: 1fr 64mm; column-gap: 5mm; align-items: start; }
+  .lesson-head:has(> .scene) > * { grid-column: 1; }
+  .lesson-head:has(> .scene) > .scene { grid-column: 2; grid-row: 1 / span 9; margin: 0; }
+  .lesson-head:has(> .scene) .scene img { width: 100%; max-height: none; }
   .hero-img { display: none; }
   .hero-family { display: block; }
 }

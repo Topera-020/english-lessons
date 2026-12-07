@@ -547,6 +547,14 @@ def scene_html(L, alts) -> str:
             f'alt="{esc(alt)}" lang="en" decoding="async"></figure>')
 
 
+def card_thumb(L) -> str:
+    """Miniatura da cena no cartão do índice (static/family/thumbs/<id>.webp, gerada pelo importador)."""
+    if not (FAMILY_DIR / "thumbs" / f"{L['id']}.webp").exists():
+        return ""
+    return (f'<img class="card-thumb" src="assets/family/thumbs/{L["id"]}.webp" width="96" height="72" '
+            f'alt="" loading="lazy" decoding="async">')
+
+
 def render_lesson(L, modules, images, prev, nxt, alts=None):
     lid = L["id"]
     mod = modules[L["module"]]
@@ -642,8 +650,9 @@ def render_index(lessons, modules):
             cards.append(
                 f'<li class="card" data-module="{esc(L["module"])}" data-level="{esc(L["level"])}" data-focus="{" ".join(L["focus"])}" '
                 f'data-topics="{esc("|".join(L["topics"]))}" data-search="{esc(search)}">'
-                f'<a href="aulas/{L["id"]}.html"><span class="card-num">Aula {esc(L["num"])} · {esc(L["level"])}</span>'
-                f'<span class="card-title" lang="en">{inline(L["title"])}</span>'
+                f'<a href="aulas/{L["id"]}.html"><span class="card-head"><span class="card-head-text">'
+                f'<span class="card-num">Aula {esc(L["num"])} · {esc(L["level"])}</span>'
+                f'<span class="card-title" lang="en">{inline(L["title"])}</span></span>{card_thumb(L)}</span>'
                 f'<span class="card-sub">{inline(L.get("title_pt", ""))}</span>'
                 f'<span class="card-topics">{esc(" · ".join(L["topics"]))} · {esc(L["duration"])}</span>'
                 f'<span class="card-badges">{badges(L["focus"])}</span></a></li>')
