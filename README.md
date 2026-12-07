@@ -1,6 +1,6 @@
-# Aulas de Inglês para Adultos
+# Aulas de Inglês para a Família
 
-Coleção aberta de **79 aulas originais de inglês** para adultos brasileiros, do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas) e o módulo especial **Travel English** (9 aulas para viagem).
+Coleção aberta de **79 aulas originais de inglês** feitas para a nossa família (e abertas a quem quiser aprender), do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas) e o módulo especial **Travel English** (9 aulas para viagem).
 
 **Site:** https://topera-020.github.io/english-lessons/
 

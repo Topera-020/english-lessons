@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "docs"
-SITE_TITLE = "Aulas de Inglês para Adultos"
+SITE_TITLE = "Aulas de Inglês para a Família"
 REPO_URL = "https://github.com/Topera-020/english-lessons"
 
 FOCUS = {
@@ -586,7 +586,7 @@ def render_index(lessons, modules):
 <main class="page home">
 <section class="hero">
   <h1>{SITE_TITLE}</h1>
-  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), pensadas para adultos brasileiros — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando e o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
+  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), feitas para a nossa família — e abertas a quem quiser aprender — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando e o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
   Cada aula traz explicação com exemplos, exercícios variados e gabarito — pronta para <strong>imprimir em A4</strong> ou usar na tela.</p>
   <nav class="module-links" aria-label="Módulos">{mod_links}</nav>
 </section>
@@ -609,7 +609,7 @@ def render_index(lessons, modules):
 </main>
 <script src="assets/index.js" defer></script>
 """
-    return layout(SITE_TITLE, body, 0, f"{len(lessons)} aulas de inglês para adultos (A1–B2), prontas para imprimir, com exercícios e gabarito.")
+    return layout(SITE_TITLE, body, 0, f"{len(lessons)} aulas de inglês para a família, do básico ao B2, prontas para imprimir, com exercícios e gabarito.")
 
 
 def render_about(md_text: str, n: int):

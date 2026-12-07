@@ -1,6 +1,6 @@
 # Sobre o projeto
 
-**Aulas de Inglês para Adultos** é uma coleção aberta e gratuita de {{N}} aulas originais de inglês para adultos brasileiros, do **nível básico (Pre-A1) ao B2** do Quadro Europeu Comum de Referência para Línguas (CEFR/QECR). Cada aula pode ser usada na tela ou **impressa em A4**, com exercícios variados e gabarito em página separada.
+**Aulas de Inglês para a Família** é uma coleção aberta e gratuita de {{N}} aulas originais de inglês, feitas para a nossa família (e para qualquer pessoa que queira aprender), do **nível básico (Pre-A1) ao B2** do Quadro Europeu Comum de Referência para Línguas (CEFR/QECR). Cada aula pode ser usada na tela ou **impressa em A4**, com exercícios variados e gabarito em página separada.
 
 ## Como usar
 
