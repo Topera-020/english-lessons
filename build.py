@@ -446,16 +446,21 @@ def layout(title: str, body: str, depth: int, desc: str = "", body_class: str = 
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<meta name="theme-color" content="#c0532f">
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="{body_class}">
 <header class="site-nav no-print">
-  <a class="brand" href="{root}index.html"><span class="brand-mark">EN</span>{SITE_TITLE}</a>
+  <a class="brand" href="{root}index.html"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M12 17.5s-3.2-1.9-3.2-4a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.1-3.2 4-3.2 4z"/></svg></span>{SITE_TITLE}</a>
   <nav><a href="{root}index.html">Aulas</a><a href="{root}sobre.html">Sobre</a><a href="{REPO_URL}">GitHub</a></nav>
 </header>
 {body}
 <footer class="site-footer no-print">
+  <p class="footer-love">Feito com carinho para a nossa família.</p>
   <p>Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR">CC BY-SA 4.0</a> · código sob licença MIT · imagens com a licença indicada em cada aula.
   <a href="{root}sobre.html">Referências e créditos</a>.</p>
 </footer>
