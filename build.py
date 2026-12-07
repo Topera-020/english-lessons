@@ -68,8 +68,29 @@ def esc(s: str) -> str:
 
 
 # ---------------------------------------------------------------- inline / blocos
+# Amostras de cor: {{color:red}} no texto vira um círculo com a cor real (tela e impressão).
+COLORS = {
+    "red": "#d62828", "blue": "#1f5fd1", "light blue": "#8ecae6", "dark blue": "#14286e",
+    "green": "#2e9a46", "yellow": "#ffd60a", "orange": "#f77f00", "pink": "#ff8fb8",
+    "purple": "#7b2cbf", "brown": "#7a4a21", "black": "#111111", "white": "#ffffff",
+    "gray": "#8a8a8a", "grey": "#8a8a8a", "beige": "#e9d8b4",
+}
+LIGHT_COLORS = {"white", "yellow", "beige", "light blue", "pink"}
+COLOR_RE = re.compile(r"\{\{colou?r:\s*([a-z][a-z ]*?)\s*\}\}")
+
+
+def swatch(m: re.Match) -> str:
+    name = m.group(1)
+    if name not in COLORS:
+        errors.append(f"cor desconhecida em {{{{color:{name}}}}}")
+        return ""
+    light = " swatch-light" if name in LIGHT_COLORS else ""
+    return f'<span class="swatch{light}" style="background:{COLORS[name]}" role="img" aria-label="{name}" title="{name}"></span>'
+
+
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
+    s = COLOR_RE.sub(swatch, s)
     s = re.sub(r"_{3,}", '<span class="blank"></span>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)

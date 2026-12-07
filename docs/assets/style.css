@@ -351,3 +351,9 @@ input[type="search"] { flex: 1; min-width: 14rem; }
   .hero-img { display: none; }
   .hero-family { display: block; }
 }
+
+/* ---- amostras de cor ({{color:red}}) */
+.swatch { display: inline-block; width: 1.05em; height: 1.05em; border-radius: 50%; vertical-align: -.17em; margin: 0 .3em 0 .05em;
+  border: 1px solid #5b4a3e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.swatch-light { border: 1.5px solid #5b4a3e; }
+.swatch-big .swatch, .items-mc .swatch, .match-left .swatch { width: 1.6em; height: 1.6em; vertical-align: -.45em; }
