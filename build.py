@@ -133,6 +133,21 @@ def video_html(spec: str) -> str:
             f'<figcaption>Clique para assistir aqui. O vídeo vem do YouTube e só é carregado quando você clica.</figcaption></figure>')
 
 
+BOOK_ICON = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>')
+
+
+def button_html(spec: str) -> str:
+    """'@button texto | https://...' -> botão de destaque para um site externo (nova aba); na impressão vira texto + URL."""
+    text, _, url = (p.strip() for p in spec.partition("|"))
+    if not text or not re.fullmatch(r"https://[^\s\"'<>]+", url):
+        errors.append(f"@button inválido: '{spec}' (use: @button texto | https://...)")
+        return ""
+    return (f'<p class="cta"><a class="btn btn-primary btn-cta" href="{esc(url)}" target="_blank" rel="noopener">'
+            f'{BOOK_ICON}<span>{esc(text)}</span></a></p>')
+
+
 def render_md(lines: list[str]) -> str:
     """Markdown reduzido: ## / ###, parágrafos, listas (- ), listas 'en = pt' (glossário),
     exemplos (> ), dicas (! ) e tabelas (| a | b |)."""
@@ -175,6 +190,8 @@ def render_md(lines: list[str]) -> str:
             flush(); out.append(f"<h1>{inline(line[2:])}</h1>"); continue
         if line.startswith("@video "):
             flush(); out.append(video_html(line[7:])); continue
+        if line.startswith("@button "):
+            flush(); out.append(button_html(line[8:])); continue
         for prefix, k in (("- ", "ul"), ("> ", "ex"), ("! ", "tip"), ("|", "table")):
             if line.startswith(prefix):
                 if kind != k:

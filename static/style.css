@@ -400,3 +400,13 @@ input[type="search"] { flex: 1; min-width: 14rem; }
 .video-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .video figcaption { margin-top: .35rem; font-size: .82rem; color: var(--muted); text-align: center; }
 @media print { .video { display: none; } }
+
+/* ---- botão de destaque para site externo (@button), p.ex. letra com tradução no Letras.mus.br */
+.cta { text-align: center; margin: .2rem 0 1rem; }
+.btn-cta { padding: .6rem 1.2rem; font-size: 1rem; font-weight: 700; text-decoration: none; }
+@media print {
+  .cta { text-align: left; margin: 0 0 2mm; }
+  .btn-cta { display: inline; padding: 0; border: 0; background: none; color: var(--ink); font-size: 10pt; }
+  .btn-cta svg { display: none; }
+  .btn-cta::after { content: " (" attr(href) ")"; font-size: 8pt; font-weight: 400; color: #52606d; word-break: break-all; }
+}
