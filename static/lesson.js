@@ -182,5 +182,24 @@
       synth.speak(utter(clean(text), voices[0]));
     });
   });
+  // vídeo do YouTube sob demanda: a fachada vira iframe (youtube-nocookie) só no clique
+  document.querySelectorAll('.video-frame[data-yt]').forEach((box) => {
+    const play = box.querySelector('.video-play');
+    if (!play) return;
+    play.addEventListener('click', () => {
+      stop();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.yt) + '?autoplay=1&rel=0';
+      f.title = box.dataset.title || 'Vídeo do YouTube';
+      f.loading = 'lazy';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(f);
+      box.closest('.video')?.querySelector('figcaption')?.remove();
+      f.focus();
+    });
+  });
+
   window.addEventListener('beforeprint', stop);
 })();

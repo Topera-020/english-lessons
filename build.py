@@ -114,6 +114,25 @@ def render_table(rows: list[str]) -> str:
     return "".join(out)
 
 
+PLAY_ICON = ('<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>')
+
+
+def video_html(spec: str) -> str:
+    """'@video <id do YouTube> | título' -> fachada clicável; o iframe (youtube-nocookie) só é criado no clique
+    (static/lesson.js). Na impressão some; os links do vídeo e da letra ficam no texto da aula."""
+    vid, _, title = (p.strip() for p in spec.partition("|"))
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) or not title:
+        errors.append(f"@video inválido: '{spec}' (use: @video <id> | título)")
+        return ""
+    t = esc(title)
+    return (f'<figure class="video no-print"><div class="video-frame" data-yt="{vid}" data-title="{t}">'
+            f'<button type="button" class="video-play" aria-label="Assistir aqui: {t}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
+            f'<span class="video-btn">{PLAY_ICON}</span></button></div>'
+            f'<figcaption>Clique para assistir aqui. O vídeo vem do YouTube e só é carregado quando você clica.</figcaption></figure>')
+
+
 def render_md(lines: list[str]) -> str:
     """Markdown reduzido: ## / ###, parágrafos, listas (- ), listas 'en = pt' (glossário),
     exemplos (> ), dicas (! ) e tabelas (| a | b |)."""
@@ -154,6 +173,8 @@ def render_md(lines: list[str]) -> str:
             flush(); out.append(f"<h2>{inline(line[3:])}</h2>"); continue
         if line.startswith("# "):
             flush(); out.append(f"<h1>{inline(line[2:])}</h1>"); continue
+        if line.startswith("@video "):
+            flush(); out.append(video_html(line[7:])); continue
         for prefix, k in (("- ", "ul"), ("> ", "ex"), ("! ", "tip"), ("|", "table")):
             if line.startswith(prefix):
                 if kind != k:

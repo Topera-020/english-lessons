@@ -385,3 +385,18 @@ input[type="search"] { flex: 1; min-width: 14rem; }
 @media print {
   .tip a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #52606d; word-break: break-all; }
 }
+
+/* ---- vídeo do YouTube nas aulas de música (fachada; iframe só no clique) */
+.video { margin: .6rem 0 1rem; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 40rem; margin: 0 auto; border-radius: 16px; overflow: hidden;
+  background: #2a1d16; box-shadow: 0 6px 20px var(--warm-shadow); }
+.video-frame iframe, .video-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-play { display: block; padding: 0; margin: 0; cursor: pointer; background: #2a1d16; }
+.video-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center;
+  width: 72px; height: 72px; padding-left: 4px; box-sizing: border-box; border-radius: 50%; background: var(--primary);
+  border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); transition: transform .15s, background .15s; }
+.video-play:hover .video-btn, .video-play:focus-visible .video-btn { background: var(--primary-dark); transform: translate(-50%, -50%) scale(1.08); }
+.video-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.video figcaption { margin-top: .35rem; font-size: .82rem; color: var(--muted); text-align: center; }
+@media print { .video { display: none; } }
