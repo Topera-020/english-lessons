@@ -97,7 +97,7 @@ def inline(s: str) -> str:
     s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
     s = re.sub(r"~~(.+?)~~", r"<s>\1</s>", s)
     s = re.sub(r"\[([^\]]+)\]\(aula:([a-z0-9-]+)\)", r'<a href="\2.html">\1</a>', s)  # link para outra aula
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)  # externo: nova aba
     return s
 
 
