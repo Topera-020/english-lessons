@@ -81,6 +81,7 @@ code { background: var(--soft); border: 1px solid var(--line); border-radius: 4p
 .level-a1 { background: #5f8f2c; } .level-a2 { background: #c97516; }
 .level-b1 { background: #b8462e; } .level-b2 { background: #8a3e74; }
 .level-travel { background: #e06a2c; }
+.level-music { background: #7b4b94; }
 /* módulo especial (Travel English) */
 .module-special { background: #fff1d8; border: 2px solid #f0a63c; border-radius: 20px; padding: 1rem 1.1rem 1.2rem; }
 .module-special .module-head .level { font-size: .95rem; min-width: auto; padding: .5rem .75rem; white-space: nowrap; flex: none; }
@@ -379,3 +380,8 @@ input[type="search"] { flex: 1; min-width: 14rem; }
   border: 1px solid #5b4a3e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .swatch-light { border: 1.5px solid #5b4a3e; }
 .swatch-big .swatch, .items-mc .swatch, .match-left .swatch { width: 1.6em; height: 1.6em; vertical-align: -.45em; }
+
+/* ---- links externos nas dicas (aulas de música): na impressão, mostra o endereço */
+@media print {
+  .tip a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #52606d; word-break: break-all; }
+}

@@ -96,6 +96,7 @@ def inline(s: str) -> str:
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
     s = re.sub(r"~~(.+?)~~", r"<s>\1</s>", s)
+    s = re.sub(r"\[([^\]]+)\]\(aula:([a-z0-9-]+)\)", r'<a href="\2.html">\1</a>', s)  # link para outra aula
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
     return s
 
@@ -670,7 +671,7 @@ def render_index(lessons, modules):
   {'<img class="hero-img" src="assets/family/family.webp" width="720" height="720" alt="Illustration: Dad, my sister, me and Mom hugging and smiling." lang="en">' if (FAMILY_DIR / "family.webp").exists() else ""}
   <div class="hero-text">
   <h1>{SITE_TITLE}</h1>
-  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), feitas para a nossa família — e abertas a quem quiser aprender — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando e o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar.
+  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), feitas para a nossa família — e abertas a quem quiser aprender — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar e o módulo <a href="?modulo=music"><strong>Music</strong></a>, para aprender com as músicas do U2 e de Elvis Costello.
   Cada aula traz explicação com exemplos, exercícios variados e gabarito — pronta para <strong>imprimir em A4</strong> ou usar na tela.</p>
   <nav class="module-links" aria-label="Módulos">{mod_links}</nav>
   </div>
@@ -769,6 +770,11 @@ def main():
     alts_file = CONTENT / "family_scenes.json"
     alts = json.loads(alts_file.read_text(encoding="utf-8")) if alts_file.exists() else {}
     lessons = load_lessons(modules)
+    ids = {L["id"] for L in lessons}
+    for p in sorted((CONTENT / "lessons").glob("*.md")):
+        for ref in re.findall(r"\]\(aula:([a-z0-9-]+)\)", p.read_text(encoding="utf-8")):
+            if ref not in ids:
+                errors.append(f"{p.stem}: link para aula inexistente '{ref}'")
 
     OUT.mkdir(exist_ok=True)
     for child in OUT.iterdir():  # limpa o conteúdo (mantém a pasta, útil com servidor local aberto nela)

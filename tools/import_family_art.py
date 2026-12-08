@@ -57,7 +57,7 @@ def fresh(src: Path, dst: Path) -> bool:
 def scene_alts(md: Path) -> dict[str, str]:
     alts = {}
     for line in md.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\|\s*((?:st|a1|a2|b1|b2|tr)-\d\d)\b[^|]*\|[^|]*\|\s*(.+?)\s*\|\s*$", line)
+        m = re.match(r"\|\s*((?:st|a1|a2|b1|b2|tr|mu)-\d\d)\b[^|]*\|[^|]*\|\s*(.+?)\s*\|\s*$", line)
         if m:
             text = m.group(2).strip().rstrip(".")
             alts[m.group(1)] = "Illustration: " + text[0].upper() + text[1:] + "."

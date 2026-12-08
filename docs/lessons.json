@@ -1440,5 +1440,137 @@
    "escuta"
   ],
   "duration": "75 min"
+ },
+ {
+  "id": "mu-01",
+  "num": "81",
+  "title": "Beautiful Day — U2",
+  "title_pt": "Um dia lindo: tempo, dias e sentimentos",
+  "level": "A1",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Tempo e clima",
+   "Sentimentos"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "mu-02",
+  "num": "82",
+  "title": "Where the Streets Have No Name — U2",
+  "title_pt": "Ruas sem nome: lugares da cidade, where e no",
+  "level": "A2",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Cidade",
+   "Frases úteis"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "gramatica"
+  ],
+  "duration": "50 min"
+ },
+ {
+  "id": "mu-03",
+  "num": "83",
+  "title": "I Still Haven't Found What I'm Looking For — U2",
+  "title_pt": "Ainda não encontrei: look for, find e o present perfect",
+  "level": "A2",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Tempos verbais: present perfect",
+   "Frases úteis"
+  ],
+  "focus": [
+   "escuta",
+   "gramatica",
+   "conversacao"
+  ],
+  "duration": "50 min"
+ },
+ {
+  "id": "mu-04",
+  "num": "84",
+  "title": "One — U2",
+  "title_pt": "Juntos e diferentes: família, sentimentos e os usos de one",
+  "level": "A1",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Família",
+   "Sentimentos"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "conversacao"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "mu-05",
+  "num": "85",
+  "title": "Vertigo — U2",
+  "title_pt": "Contando com o U2: números, -teen e -ty, e tontura",
+  "level": "A1",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Números",
+   "Saúde"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "pronuncia"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "mu-06",
+  "num": "86",
+  "title": "With or Without You — U2",
+  "title_pt": "Com ou sem você: sentimentos, with, without e can't",
+  "level": "A1",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Sentimentos"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "gramatica"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "mu-07",
+  "num": "87",
+  "title": "She — Elvis Costello",
+  "title_pt": "Ela: descrever uma pessoa com she, her e adjetivos",
+  "level": "A1",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Família",
+   "Sentimentos"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "escrita"
+  ],
+  "duration": "45 min"
  }
 ]

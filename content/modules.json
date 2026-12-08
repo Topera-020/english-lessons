@@ -37,5 +37,13 @@
   "special": true,
   "title": "Travel English — Inglês para Viagem",
   "description": "Módulo especial e independente para quem vai viajar: hotel, check-in e check-out, aeroporto e avião, táxi, restaurante, pedir informações, dinheiro e pagamentos, emergências, compras e parques temáticos. Frases prontas, diálogos e simulações das situações reais."
+ },
+ {
+  "id": "music",
+  "level": "A1–A2",
+  "badge": "Music",
+  "special": true,
+  "title": "Music — Inglês com música",
+  "description": "Aprenda com as músicas da família: seis do U2 e *She*, de Elvis Costello. Cada aula tem o vídeo oficial, o link para a letra no Letras, um resumo em português e em inglês simples, o vocabulário e a gramática ligados a outras aulas do site (tempo, cidade, números, família, sentimentos) e exercícios. A letra completa não é reproduzida aqui: ouça e leia nos links."
  }
 ]
