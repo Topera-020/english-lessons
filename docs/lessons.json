@@ -1572,5 +1572,43 @@
    "escrita"
   ],
   "duration": "45 min"
+ },
+ {
+  "id": "mu-08",
+  "num": "88",
+  "title": "It's Raining Men — The Weather Girls",
+  "title_pt": "Previsão do tempo divertida: it's raining, weather e o present continuous",
+  "level": "A1",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Tempo e clima"
+  ],
+  "focus": [
+   "escuta",
+   "vocabulario",
+   "conversacao"
+  ],
+  "duration": "45 min"
+ },
+ {
+  "id": "mu-09",
+  "num": "89",
+  "title": "I Will Survive — Gloria Gaynor",
+  "title_pt": "Eu vou sobreviver: sentimentos, past simple e futuro com will",
+  "level": "A2",
+  "module": "music",
+  "topics": [
+   "Música",
+   "Sentimentos",
+   "Tempos verbais: passado",
+   "Tempos verbais: futuro"
+  ],
+  "focus": [
+   "escuta",
+   "gramatica",
+   "vocabulario"
+  ],
+  "duration": "50 min"
  }
 ]

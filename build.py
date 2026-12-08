@@ -692,7 +692,7 @@ def render_index(lessons, modules):
   {'<img class="hero-img" src="assets/family/family.webp" width="720" height="720" alt="Illustration: Dad, my sister, me and Mom hugging and smiling." lang="en">' if (FAMILY_DIR / "family.webp").exists() else ""}
   <div class="hero-text">
   <h1>{SITE_TITLE}</h1>
-  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), feitas para a nossa família — e abertas a quem quiser aprender — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar e o módulo <a href="?modulo=music"><strong>Music</strong></a>, para aprender com as músicas do U2 e de Elvis Costello.
+  <p>{len(lessons)} aulas originais e gratuitas, do <strong>zero ao B2</strong> (Quadro Europeu Comum de Referência), feitas para a nossa família — e abertas a quem quiser aprender — incluindo o módulo <a href="?modulo=starter"><strong>Inglês do zero</strong></a> para quem está começando, o módulo especial <a href="?modulo=travel"><strong>Travel English</strong></a> para quem vai viajar e o módulo <a href="?modulo=music"><strong>Music</strong></a>, para aprender com músicas do U2, de Elvis Costello e clássicos da disco.
   Cada aula traz explicação com exemplos, exercícios variados e gabarito — pronta para <strong>imprimir em A4</strong> ou usar na tela.</p>
   <nav class="module-links" aria-label="Módulos">{mod_links}</nav>
   </div>

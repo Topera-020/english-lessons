@@ -30,7 +30,7 @@ A distribuição de gramática, vocabulário e funções comunicativas por níve
 | Trabalho, histórias e opiniões | B1 | narrar experiências, justificar opiniões e lidar com a maioria das situações de viagem e trabalho. |
 | Inglês profissional e argumentação | B2 | participar de reuniões e debates, escrever textos formais claros e argumentar com nuances. |
 | **Travel English — Inglês para Viagem** (módulo especial) | A2–B1 | resolver as situações de uma viagem: hotel, check-in/check-out, aeroporto, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências, compras e parques temáticos (com conversão de polegadas e °F). |
-| **Music — Inglês com música** (módulo especial) | A1–A2 | aprender com sete músicas da família (U2 e Elvis Costello): vídeo oficial, link da letra no Letras.mus.br, resumo, vocabulário e gramática ligados às outras aulas. A letra não é reproduzida no site. |
+| **Music — Inglês com música** (módulo especial) | A1–A2 | aprender com nove músicas favoritas da família (U2, Elvis Costello, The Weather Girls e Gloria Gaynor): vídeo oficial, link da letra no Letras.mus.br, resumo, vocabulário e gramática ligados às outras aulas. A letra não é reproduzida no site. |
 
 ## Licenças
 

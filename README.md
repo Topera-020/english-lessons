@@ -1,12 +1,12 @@
 # Aulas de Inglês para a Família
 
-Coleção aberta de **87 aulas originais de inglês** feitas para a nossa família (e abertas a quem quiser aprender), do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas) o módulo especial **Travel English** (10 aulas para viagem) e o módulo **Music** (7 aulas com músicas do U2 e de Elvis Costello).
+Coleção aberta de **89 aulas originais de inglês** feitas para a nossa família (e abertas a quem quiser aprender), do **zero (Pre-A1) ao B2** (CEFR), prontas para **imprimir em A4** ou **fazer na tela** (exercícios interativos com correção) — incluindo o módulo **Inglês do zero** (16 aulas bem básicas), o módulo especial **Travel English** (10 aulas para viagem) e o módulo **Music** (9 aulas com músicas do U2, de Elvis Costello e clássicos da disco).
 
 **Site:** https://topera-020.github.io/english-lessons/
 
 - Módulo **Inglês do zero** (Pre-A1, 16 aulas: cumprimentos, números, alfabeto, cores, família, comida, casa, dias, meses, roupas, tempo, sentimentos, frases de sobrevivência, cidade), com explicações em português e som aproximado de cada palavra
 - 4 módulos por nível (A1 · A2 · B1 · B2, 54 aulas) + módulo especial **Travel English** (10 aulas: hotel, check-in/check-out, aeroporto e avião, táxi, restaurante, direções e transporte, dinheiro e gorjeta, emergências e farmácia, compras, parques temáticos)
-- Módulo **Music** (7 aulas, A1–A2): *Beautiful Day*, *Where the Streets Have No Name*, *I Still Haven't Found What I'm Looking For*, *One*, *Vertigo*, *With or Without You* (U2) e *She* (Elvis Costello). Cada aula traz o vídeo oficial e o link da letra no Letras.mus.br, resumo, vocabulário, gramática e exercícios — **sem reproduzir a letra** (direito autoral)
+- Módulo **Music** (9 aulas, A1–A2): *Beautiful Day*, *Where the Streets Have No Name*, *I Still Haven't Found What I'm Looking For*, *One*, *Vertigo*, *With or Without You* (U2) *She* (Elvis Costello), *It's Raining Men* (The Weather Girls) e *I Will Survive* (Gloria Gaynor). Cada aula traz o vídeo oficial e o link da letra no Letras.mus.br, resumo, vocabulário, gramática e exercícios — **sem reproduzir a letra** (direito autoral)
 - Cada aula marca o foco: vocabulário, gramática, leitura, escuta, escrita, conversação, pronúncia
 - Cabeçalho para o aluno (nome/data), objetivos, explicação com exemplos e tabelas
 - Exercícios variados: lacunas, múltipla escolha, ligar colunas, verdadeiro/falso, ordenar, reescrever, classificar, leitura com perguntas, role-play, conversação e produção escrita
